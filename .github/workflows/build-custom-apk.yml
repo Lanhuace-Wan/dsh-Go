@@ -49,7 +49,10 @@ jobs:
         run: |
           set -euo pipefail
           ndk_ver=$(python3 -c 'import json; print(json.load(open("runtime/tawcroot/source.json"))["ndkVersion"])')
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk_ver" >/dev/null
+          if [ ! -d "$ANDROID_HOME/ndk/$ndk_ver" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses <<< "$(printf 'y\n%.0s' {1..50})" >/dev/null || true
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk_ver"
+          fi
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk_ver" >> "$GITHUB_ENV"
 
       - name: Apply custom text & asset patches
