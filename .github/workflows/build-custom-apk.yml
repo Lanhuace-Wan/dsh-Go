@@ -1,0 +1,166 @@
+name: Build Custom Lite APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: Version name (e.g. 2.0.0-lite; empty = read from app/pubspec.yaml)
+        required: false
+        default: ''
+        type: string
+      publish_release:
+        description: Also create/attach APK to a GitHub Release
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+env:
+  FLUTTER_VERSION: 3.47.7
+  NODE_VERSION: 24.22.3
+  TZ: Asia/Shanghai
+  GRADLE_OPTS: -Xmx3072m -XX:MaxMetaspaceSize=768m -Dorg.gradle.daemon=false -Dorg.gradle.vfs.watch=false -Dorg.gradle.workers.max=2
+
+jobs:
+  build-apk:
+    name: Build arm64 Custom Lite APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Install Android NDK required by tawcroot
+        run: |
+          set -euo pipefail
+          ndk_ver=$(python3 -c 'import json; print(json.load(open("runtime/tawcroot/source.json"))["ndkVersion"])')
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$ndk_ver" >/dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ndk_ver" >> "$GITHUB_ENV"
+
+      - name: Apply custom text & asset patches
+        run: python3 custom/apply_all.py
+
+      - name: Resolve version name
+        id: version
+        env:
+          INPUT_VER: ${{ inputs.version_name }}
+        run: |
+          set -euo pipefail
+          if [ -n "$INPUT_VER" ]; then
+            ver="${INPUT_VER#v}"
+          else
+            base=$(sed -n 's/^version: *\([^+ ]*\).*/\1/p' app/pubspec.yaml | head -1)
+            ver="${base}-lite"
+          fi
+          echo "name=$ver" >> "$GITHUB_OUTPUT"
+          echo "Version: $ver"
+
+      - name: Materialize release signing keystore (if configured)
+        id: sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "No ANDROID_KEYSTORE_BASE64 secret set; building with debug signing."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          : "${STORE_PASSWORD:?missing ANDROID_KEYSTORE_PASSWORD}"
+          : "${KEY_ALIAS:?missing ANDROID_KEY_ALIAS}"
+          : "${KEY_PASSWORD:?missing ANDROID_KEY_PASSWORD}"
+          store="$RUNNER_TEMP/release.jks"
+          umask 077
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$store"
+          cat > app/android/key.properties <<EOF
+          storeFile=$store
+          storePassword=$STORE_PASSWORD
+          keyAlias=$KEY_ALIAS
+          keyPassword=$KEY_PASSWORD
+          EOF
+          umask 022
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Restore runtime download cache
+        id: runtime-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: runtime/.cache
+          key: runtime-downloads-v1-${{ hashFiles('runtime/build-runtime.sh', 'runtime/locks/**') }}
+          restore-keys: runtime-downloads-v1-
+
+      - name: Build arm64 runtime bundle
+        run: bash runtime/build-runtime.sh arm64-v8a
+
+      - name: Save runtime download cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: runtime/.cache
+          key: ${{ steps.runtime-cache.outputs.cache-primary-key }}
+
+      - name: Build arm64 Custom Lite APK (tree-shaken, no-companion, no-star)
+        env:
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+        run: |
+          set -euo pipefail
+          bash tooling/build-apk.sh \
+            --no-companion \
+            --no-star \
+            --build-name "$VERSION_NAME" \
+            -- \
+            --dart-define=DSH_ENABLE_BOTS=false \
+            --dart-define=DSH_ENABLE_WHALE_ISLAND=false \
+            --dart-define=DSH_ENABLE_COMPANION_SOCIAL=false
+          out="dsh-go-${VERSION_NAME}-arm64.apk"
+          cp app/build/app/outputs/flutter-apk/app-arm64-release.apk "$out"
+          sha256sum "$out" > SHA256SUMS
+          ls -lh "$out"
+
+      - name: Clean up signing files
+        if: always()
+        run: rm -f app/android/key.properties "$RUNNER_TEMP/release.jks"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-go-${{ steps.version.outputs.name }}-arm64
+          path: |
+            dsh-go-${{ steps.version.outputs.name }}-arm64.apk
+            SHA256SUMS
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        if: inputs.publish_release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION_NAME: ${{ steps.version.outputs.name }}
+        run: |
+          set -euo pipefail
+          tag="v${VERSION_NAME}"
+          apk="dsh-go-${VERSION_NAME}-arm64.apk"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$apk" SHA256SUMS --clobber
+          else
+            gh release create "$tag" "$apk" SHA256SUMS \
+              --title "dsh-go ${VERSION_NAME}" \
+              --notes "Custom lite arm64 APK (DSBot / 鲸屿 3D / 门廊社交 tree-shaken; 中性伙伴文案)."
+          fi
