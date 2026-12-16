@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../custom/custom_flags.dart';
 import '../../l10n/l10n.dart';
 import '../../runtime/local_footprint.dart';
 import '../../runtime/runtime_state.dart';
@@ -151,7 +152,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
         ),
         const SettingsOverview(),
-        if (slim.shows(SlimFeature.whaleIsland)) const WhaleIslandSettingsBanner(),
+        if (CustomFlags.enableWhaleIsland && slim.shows(SlimFeature.whaleIsland)) const WhaleIslandSettingsBanner(),
         SettingsSection(
           title: l10n.hubGroupAi,
           children: [

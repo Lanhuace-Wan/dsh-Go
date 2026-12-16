@@ -111,6 +111,7 @@ import 'companion_room_panel.dart';
 import 'companion_session_bind_sheet.dart';
 import '../../companion/companion_lines.dart';
 import '../../companion/companion_call.dart';
+import '../../custom/custom_flags.dart';
 import '../../companion/companion_roster.dart';
 import '../speech/voice_call_page.dart' show openVoiceCall;
 import 'companion_voice_page.dart';
@@ -512,16 +513,18 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     // Anonymous usage statistics: the room was opened once more.
     ref.read(usageStatsProvider.notifier).count(UsageCount.room);
     // Say whether a visit has paused or failed before acknowledging the notice.
-    ref.listenManual(companionSocialProvider.select((s) => s.visitFailure), (_, failure) {
-      if (failure == null || !mounted) return;
-      final social = ref.read(companionSocialProvider);
-      final paused = failure == SocialFailure.visitFailed && social.outing != null && social.hasRetryableVisits;
-      showBriefNotice(
-        _themedContext ?? context,
-        paused ? context.l10n.porchVisitStalled : socialFailureText(context.l10n, failure),
-      );
-      ref.read(companionSocialProvider.notifier).acknowledgeHomecoming();
-    });
+    if (CustomFlags.enableCompanionSocial) {
+      ref.listenManual(companionSocialProvider.select((s) => s.visitFailure), (_, failure) {
+        if (failure == null || !mounted) return;
+        final social = ref.read(companionSocialProvider);
+        final paused = failure == SocialFailure.visitFailed && social.outing != null && social.hasRetryableVisits;
+        showBriefNotice(
+          _themedContext ?? context,
+          paused ? context.l10n.porchVisitStalled : socialFailureText(context.l10n, failure),
+        );
+        ref.read(companionSocialProvider.notifier).acknowledgeHomecoming();
+      });
+    }
     _initiative = ref.read(companionInitiativeProvider);
     // How often she may speak up: the person's pick, followed as it changes.
     // The gate keeps the owner's clocks, so a line's deadline means the same to both.
@@ -1891,6 +1894,7 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
   String? _homecomingLine;
 
   void _welcomeHome(VisitPostcard postcard) {
+    if (!CustomFlags.enableCompanionSocial) return;
     _homecomingId = postcard.id;
     _homecomingLine = postcard.report;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1901,6 +1905,7 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
   }
 
   void _openPostcard(String id) {
+    if (!CustomFlags.enableCompanionSocial) return;
     final postcard = ref.read(companionSocialProvider).postcards.where((p) => p.id == id).firstOrNull;
     if (postcard == null) return;
     final sheetContext = _themedContext ?? context;
@@ -1922,7 +1927,9 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     if (_sending || (_running && _bubble == null)) return CompanionActivity.thinking;
     if (_running) return CompanionActivity.speaking;
     if (_focus.hasFocus || _voice.active) return CompanionActivity.listening;
-    if (ref.read(companionSocialProvider).outing != null) return CompanionActivity.away;
+    if (CustomFlags.enableCompanionSocial && ref.read(companionSocialProvider).outing != null) {
+      return CompanionActivity.away;
+    }
     return switch (_home) {
       'snack' => CompanionActivity.snacking,
       'play' => CompanionActivity.playing,
@@ -2232,7 +2239,9 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
       if (!mounted) return;
       setState(() {
         // A report still waiting is the one who left's: never told under the next one's name.
-        _homecomingId = ref.read(companionSocialProvider).homecoming?.id ?? _homecomingId;
+        _homecomingId = CustomFlags.enableCompanionSocial
+            ? (ref.read(companionSocialProvider).homecoming?.id ?? _homecomingId)
+            : null;
         _homecomingLine = null;
         _setCharacter(identity.character, identity.key);
         _failure = null;
@@ -4571,15 +4580,15 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     final navSpace = navShown ? CompanionSectionNav.height + 10 : 0.0;
     final appearance = ref.watch(companionAppearanceProvider);
     final roomSurfaces = DshSurfaces.of(context);
-    final social = ref.watch(companionSocialProvider);
+    final social = CustomFlags.enableCompanionSocial ? ref.watch(companionSocialProvider) : null;
     // Told only with her room in front: a page over it, or another of her
     // pages, keeps the report waiting.
-    if (social.homecoming case final postcard?
+    if (social?.homecoming case final postcard?
         when showStage && _stageReady && _routeShown && _tab == _CompanionTab.room && _homecomingId != postcard.id) {
       _welcomeHome(postcard);
     }
     final activity = _activity;
-    final awayAt = social.outing?.neighbor.card;
+    final awayAt = social?.outing?.neighbor.card;
     final topBar = Row(
       children: [
         CompanionRoundButton(
@@ -4927,13 +4936,13 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
     final navDuration = AppMotion.of(context, AppMotion.standard);
     final tabs = [
       for (final tab in _CompanionTab.values)
-        if (tab != _CompanionTab.porch || social.ready) tab,
+        if (tab != _CompanionTab.porch || (CustomFlags.enableCompanionSocial && (social?.ready ?? false))) tab,
     ];
     final sectionNav = CompanionSectionNav(
       selected: max(0, tabs.indexOf(_tab)),
       overNativeView: _tab == _CompanionTab.room && showStage,
       onSelect: (index) => _selectTab(tabs[index]),
-      dots: {if (social.unread > 0) tabs.indexOf(_CompanionTab.porch)},
+      dots: {if (CustomFlags.enableCompanionSocial && (social?.unread ?? 0) > 0) tabs.indexOf(_CompanionTab.porch)},
       items: [
         for (final tab in tabs)
           switch (tab) {
@@ -5022,7 +5031,11 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
   final _visited = <_CompanionTab>{};
 
   Widget _sectionPage(BuildContext context, _CompanionTab tab) {
-    if (tab == _CompanionTab.porch) return PorchPage(herName: _name(context.l10n));
+    if (tab == _CompanionTab.porch) {
+      return CustomFlags.enableCompanionSocial
+          ? PorchPage(herName: _name(context.l10n))
+          : const SizedBox.shrink();
+    }
     if (tab == _CompanionTab.her) {
       final l10n = context.l10n;
       final groups = _panel(l10n, (action, {stage = false}) {

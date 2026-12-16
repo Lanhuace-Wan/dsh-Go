@@ -16,6 +16,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../custom/custom_flags.dart';
 import '../l10n/l10n.dart';
 import '../state/android_features.dart';
 import '../ui/companion/companion_page.dart';
@@ -30,7 +31,15 @@ const pageLinkHost = 'open';
 /// [FeatureItem.id]: each is a native page that needs no open conversation.
 /// Settings pages and rows answer through the settings index
 /// ([SettingsIndex.linkIds]).
-const catalogPageLinks = <String>{'schedules', 'cordis', 'agent-team', 'forum', 'community', 'ds-bot', 'workspaces'};
+const catalogPageLinks = <String>{
+  'schedules',
+  'cordis',
+  'agent-team',
+  'forum',
+  'community',
+  if (CustomFlags.enableBots) 'ds-bot',
+  'workspaces',
+};
 
 /// 伙伴小屋: the home-screen widget opens it (android companion/CompanionWidget.kt).
 const companionPageLink = 'companion';

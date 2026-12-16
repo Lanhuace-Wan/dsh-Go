@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../custom/custom_flags.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/app_info.dart';
@@ -42,7 +43,7 @@ class AboutPage extends ConsumerWidget {
     return AppPage.list(
       title: l10n.hubAbout,
       children: [
-        const StargazerPlaqueCard(),
+        if (CustomFlags.enableWhaleIsland) const StargazerPlaqueCard(),
         SettingsSection(
           children: [
             SettingsTile(

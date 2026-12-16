@@ -11,6 +11,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../remote/agent_engine_bar.dart';
+import '../../custom/custom_flags.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../runtime/runtime_bridge.dart';
@@ -517,8 +518,8 @@ class _SessionList extends ConsumerWidget {
     }
     // DS Bot's conversations (its Bots' chats, groups, members' sessions)
     // fold into one row that opens the Bot pages.
-    final botReady = ref.watch(dsBotProvider.select((s) => s.ready));
-    final showBots = scope.bots.isNotEmpty || (workspace == null && botReady);
+    final botReady = CustomFlags.enableBots && ref.watch(dsBotProvider.select((s) => s.ready));
+    final showBots = CustomFlags.enableBots && (scope.bots.isNotEmpty || (workspace == null && botReady));
     if (scope.sessions.isEmpty && !showBots && ref.watch(drawerViewProvider).folders.isEmpty) {
       if (scope.readOnly) return _Centered(child: Text(readListStatusText(scope.status)));
       return workspace == null ? const _EmptyState() : const _WorkspaceEmptyState();
@@ -527,7 +528,7 @@ class _SessionList extends ConsumerWidget {
       now: now,
       onNewChat: onClose,
       readOnly: scope.readOnly,
-      leading: showBots
+      leading: CustomFlags.enableBots && showBots
           ? DsBotDrawerRow(
               running: scope.bots.any((s) => s.running),
               onTap: () {

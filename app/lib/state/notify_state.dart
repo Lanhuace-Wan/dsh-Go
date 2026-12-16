@@ -6,6 +6,7 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../custom/custom_flags.dart';
 import '../notify/chat_alerts.dart';
 import '../notify/answer_native_request.dart';
 import '../notify/notify_channel.dart';
@@ -623,7 +624,10 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
       _offerPhonePrompt(alert);
       return;
     }
-    if (_offerPhonePrompt(alert) || ref.read(dsBotSessionFilterProvider)(alert.host, alert.sessionId)) return;
+    if (_offerPhonePrompt(alert) ||
+        (CustomFlags.enableBots && ref.read(dsBotSessionFilterProvider)(alert.host, alert.sessionId))) {
+      return;
+    }
     // HostReady invalidates old action tokens even when the same event is redelivered.
     // Refresh only a system notification; do not replay banners or pet activity.
     if (deliveryFor(
@@ -746,7 +750,7 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
         alert.eventId == null ||
         ref.read(appForegroundProvider) ||
         _phonePrompt != null ||
-        ref.read(dsBotSessionFilterProvider)(alert.host, alert.sessionId)) {
+        (CustomFlags.enableBots && ref.read(dsBotSessionFilterProvider)(alert.host, alert.sessionId))) {
       return false;
     }
     final attached = _trackers[alert.host];
@@ -880,7 +884,7 @@ class ChatAlertsController extends Notifier<ChatAlert?> {
 
   void _deliver(ChatAlert alert) {
     // DS Bot's own conversations: it sends its own notifications.
-    if (ref.read(dsBotSessionFilterProvider)(alert.host, alert.sessionId)) return;
+    if (CustomFlags.enableBots && ref.read(dsBotSessionFilterProvider)(alert.host, alert.sessionId)) return;
     // The companion's reply is on her page; it isn't a finished task. A request
     // that really waits on the person (an older host's preset has tools) still
     // goes through.

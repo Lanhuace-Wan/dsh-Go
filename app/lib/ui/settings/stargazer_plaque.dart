@@ -14,6 +14,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../custom/custom_flags.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/easter_egg_state.dart';
@@ -48,7 +49,9 @@ String formatStargazerDate(int utcMs) {
 
 /// Opens the interactive 360° Whale Island stage sheet.
 Future<void> showStargazerSheet(BuildContext context, {bool triggerUnlockCeremony = false}) =>
-    showWhaleIslandStageSheet(context, triggerUnlockCeremony: triggerUnlockCeremony);
+    CustomFlags.enableWhaleIsland
+        ? showWhaleIslandStageSheet(context, triggerUnlockCeremony: triggerUnlockCeremony)
+        : Future<void>.value();
 
 /// Quiet, understated version + star indicator on the Settings Hub's About row.
 class StargazerHubPill extends StatelessWidget {

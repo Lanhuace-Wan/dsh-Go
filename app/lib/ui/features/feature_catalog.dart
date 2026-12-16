@@ -8,6 +8,7 @@ import 'package:dsh_client/dsh_client.dart' show PluginBundle;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../custom/custom_flags.dart';
 import '../../l10n/l10n.dart';
 import '../../plugins/native/native_icons.dart';
 import '../../plugins/native/native_state.dart';
@@ -338,13 +339,14 @@ final featureSections = <FeatureSection>[
       tile: FeatureKind.community,
       native: (_) => communityPage(),
     ),
-    FeatureItem.localized(
-      id: 'ds-bot',
-      title: (_) => 'DS Bot',
-      summary: (l10n) => l10n.catalogBotSummary,
-      icon: AppIcons.bot,
-      native: (_) => const BotsPage(),
-    ),
+    if (CustomFlags.enableBots)
+      FeatureItem.localized(
+        id: 'ds-bot',
+        title: (_) => 'DS Bot',
+        summary: (l10n) => l10n.catalogBotSummary,
+        icon: AppIcons.bot,
+        native: (_) => const BotsPage(),
+      ),
     FeatureItem.localized(
       id: 'share-profile',
       title: (l10n) => l10n.catalogShareProfile,

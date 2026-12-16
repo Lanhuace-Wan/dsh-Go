@@ -16,6 +16,7 @@ import 'package:flutter/widgets.dart' show StringCharacters;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../custom/custom_flags.dart';
 import '../l10n/l10n.dart';
 import 'bots_state.dart';
 import 'hosts_state.dart';
@@ -569,7 +570,7 @@ final drawerScopeProvider = Provider<DrawerScope?>((ref) {
     for (final s in all)
       if (!archived.contains(s.sessionId) && (members == null || members.contains(s.sessionId))) s,
   ];
-  final botOwned = ref.watch(dsBotOwnedSessionsProvider);
+  final botOwned = CustomFlags.enableBots ? ref.watch(dsBotOwnedSessionsProvider) : const <String>{};
   final result = DrawerScope(
     sessions: [
       for (final s in inScope)

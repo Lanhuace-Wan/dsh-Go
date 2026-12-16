@@ -47,6 +47,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../custom/custom_flags.dart';
 import '../companion/social/social_models.dart' show resumeExistingSocial;
 import '../state/sessions_state.dart' show currentSessionProvider;
 import '../state/slim_mode_state.dart';
@@ -73,18 +74,20 @@ class _LinkHostState extends ConsumerState<LinkHost> {
   late final VoidCallback _offHosted;
   late final VoidCallback _offPlugins;
   late final VoidCallback _offPages;
-  late final VoidCallback _offSocial;
+  VoidCallback? _offSocial;
 
   @override
   void initState() {
     super.initState();
     _router = ref.read(linkRouterProvider);
-    _offSocial = registerSocialInviteLinks(_router, ref.read(pendingSocialInviteProvider.notifier));
-    unawaited(resumeExistingSocial(ref));
-    // Her room back from 精简模式: the porch syncs again without a restart.
-    ref.listenManual(slimModeProvider.select((s) => s.shows(SlimFeature.companion)), (was, shown) {
-      if (was == false && shown) unawaited(resumeExistingSocial(ref));
-    });
+    if (CustomFlags.enableCompanionSocial) {
+      _offSocial = registerSocialInviteLinks(_router, ref.read(pendingSocialInviteProvider.notifier));
+      unawaited(resumeExistingSocial(ref));
+      // Her room back from 精简模式: the porch syncs again without a restart.
+      ref.listenManual(slimModeProvider.select((s) => s.shows(SlimFeature.companion)), (was, shown) {
+        if (was == false && shown) unawaited(resumeExistingSocial(ref));
+      });
+    }
     // Hosted conversation links: no feature page owns them, the replay opens.
     _offHosted = registerHostedLinks(_router);
     // A plugin's page in the official market: its detail sheet.
@@ -108,7 +111,7 @@ class _LinkHostState extends ConsumerState<LinkHost> {
 
   @override
   void dispose() {
-    _offSocial();
+    _offSocial?.call();
     _offHosted();
     _offPlugins();
     _offPages();

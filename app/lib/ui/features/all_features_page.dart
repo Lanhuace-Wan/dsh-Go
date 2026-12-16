@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../custom/custom_flags.dart';
 import '../../l10n/l10n.dart';
 import '../../state/agent_backend_state.dart' show activeAgentBackendProvider;
 import '../../state/bots_state.dart';
@@ -172,7 +173,8 @@ class FeatureTileFor extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final scheme = Theme.of(context).colorScheme;
-    final unread = item.id == 'ds-bot' ? ref.watch(dsBotInboxProvider.select((inbox) => inbox.total)) : 0;
+    final unread =
+        CustomFlags.enableBots && item.id == 'ds-bot' ? ref.watch(dsBotInboxProvider.select((inbox) => inbox.total)) : 0;
     return FeatureCard(
       icon: item.icon,
       art: switch (item.tile) {

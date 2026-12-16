@@ -8,6 +8,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../custom/custom_flags.dart';
 import '../../feel/feel.dart';
 import '../../state/connection_state.dart';
 import '../../state/hosts_state.dart';
@@ -94,7 +95,7 @@ class _ChatAlertHostState extends ConsumerState<ChatAlertHost> {
     if (!mounted || !await DiscardGuard.confirmLeave(context) || !mounted) return;
     widget.onReveal?.call(false);
     // A Bot or group chat notification opens that chat.
-    if (openDsBotTap(context, tap)) return;
+    if (CustomFlags.enableBots && openDsBotTap(context, tap)) return;
     Navigator.of(context, rootNavigator: true).popUntil((route) => route.isFirst);
     ref.read(chatAlertsProvider.notifier).open(tap.host, tap.sessionId);
   }

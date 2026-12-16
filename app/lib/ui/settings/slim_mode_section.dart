@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../custom/custom_flags.dart';
 import '../../l10n/l10n.dart';
 import '../../state/slim_mode_state.dart';
 import '../theme/app_icons.dart';
@@ -64,7 +65,8 @@ class SlimModeSection extends ConsumerWidget {
       footer: Text(l10n.slimFooter),
       children: [
         for (final feature in SlimFeature.values)
-          SettingsSwitchTile(
+          if (CustomFlags.enableWhaleIsland || feature != SlimFeature.whaleIsland)
+            SettingsSwitchTile(
             key: ValueKey('slim-${feature.name}'),
             icon: feature.icon,
             tinted: false,

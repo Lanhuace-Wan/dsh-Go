@@ -22,6 +22,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../custom/custom_flags.dart';
 import '../../feel/feel.dart';
 import '../../l10n/l10n.dart';
 import '../../state/star_prompt.dart';
@@ -186,7 +187,7 @@ class StarPromptDialog extends StatelessWidget {
                   style: theme.textTheme.bodyMedium?.copyWith(color: scheme.primary, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 14),
-                const _WhaleIslandStarInviteCard(),
+                if (CustomFlags.enableWhaleIsland) const _WhaleIslandStarInviteCard(),
                 const SizedBox(height: 14),
                 FilledButton.icon(
                   key: const ValueKey('star-go'),

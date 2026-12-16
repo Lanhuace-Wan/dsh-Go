@@ -11,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../custom/custom_flags.dart';
 import '../../links/app_links.dart';
 import '../../pets/overlay_channel.dart' show petOverlayChannelProvider;
 import '../../pets/pet_overlay_bridge.dart';
@@ -403,7 +404,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                       // App links / shared files: routes them to their feature (draws nothing).
                       const LinkHost(),
                       // Pairing links for the companion's neighbors: asks before pairing (draws nothing).
-                      const SocialInviteHost(),
+                      if (CustomFlags.enableCompanionSocial) const SocialInviteHost(),
                       // Share codes (分享码): registers its links and files with the router.
                       const ShareCodeHost(),
                       // Character cards opened with the app: into 酒馆.
@@ -413,7 +414,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with TickerProviderStateM
                       // Forum links (sign-in return, topics): registers them with the router.
                       const ForumLinkHost(),
                       // DS Bot: keeps its feed and notifications alive with the shell.
-                      const BotAlertsHost(),
+                      if (CustomFlags.enableBots) const BotAlertsHost(),
                       ListenableBuilder(
                         listenable: openSignals,
                         builder: (context, child) =>

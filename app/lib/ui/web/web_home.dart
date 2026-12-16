@@ -26,6 +26,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../companion/companion_state.dart' show companionSessionFilterProvider, companionSessionsProvider;
+import '../../custom/custom_flags.dart';
 import '../../l10n/l10n.dart';
 import '../../links/app_links.dart';
 import '../../links/launcher_entries.dart';
@@ -216,7 +217,7 @@ class _WebHomeState extends ConsumerState<WebHome> {
         fit: StackFit.expand,
         children: [
           page,
-          const BotAlertsHost(),
+          if (CustomFlags.enableBots) const BotAlertsHost(),
           const LinkHost(),
           const WebEntryHost(),
           const ForumLinkHost(),

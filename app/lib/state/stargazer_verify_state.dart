@@ -6,6 +6,7 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../custom/custom_flags.dart';
 import '../companion/social/social_identity.dart';
 import '../update/update_config.dart' show updateRepo;
 import '../whale_island/whale_island_client.dart';
@@ -169,6 +170,7 @@ class StargazerVerifyController extends Notifier<StargazerVerifyState> {
   }
 
   Future<WhaleIslandClaimError?> _claimIsland(String token) async {
+    if (!CustomFlags.enableWhaleIsland || !CustomFlags.enableCompanionSocial) return null;
     try {
       final claim = await ref.read(whaleIslandClaimProvider)(ref, token);
       if (!ref.mounted) return null;

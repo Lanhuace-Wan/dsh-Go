@@ -12,6 +12,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../custom/custom_flags.dart';
 import '../companion/companion_residency.dart';
 import '../companion/social/social_models.dart' show companionSocialProvider;
 import 'app_mode_state.dart';
@@ -112,13 +113,15 @@ class SlimModeController extends Notifier<SlimModeState> {
   void _companionAway() {
     final residency = ref.read(companionResidencyProvider);
     if (residency.enabled) unawaited(ref.read(companionResidencyProvider.notifier).setEnabled(false));
-    ref.invalidate(companionSocialProvider);
+    if (CustomFlags.enableCompanionSocial) {
+      ref.invalidate(companionSocialProvider);
+    }
   }
 
   /// Her room shown again: a porch that stayed open meanwhile catches up on
   /// the syncs it skipped. One that was closed starts on its own when opened.
   void _companionBack() {
-    if (ref.exists(companionSocialProvider)) {
+    if (CustomFlags.enableCompanionSocial && ref.exists(companionSocialProvider)) {
       unawaited(ref.read(companionSocialProvider.notifier).sync().catchError((Object _) {}));
     }
   }

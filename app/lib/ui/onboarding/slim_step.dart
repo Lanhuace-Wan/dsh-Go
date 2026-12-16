@@ -7,6 +7,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../custom/custom_flags.dart';
 import '../../l10n/l10n.dart';
 import '../../state/slim_mode_state.dart';
 import '../access/access_widgets.dart' show AccessActions, CheckRow;
@@ -76,7 +77,8 @@ class _SlimStepPageState extends ConsumerState<SlimStepPage> {
             margin: EdgeInsets.zero,
             children: [
               for (final feature in SlimFeature.values)
-                CheckRow(
+                if (CustomFlags.enableWhaleIsland || feature != SlimFeature.whaleIsland)
+                  CheckRow(
                   inkKey: ValueKey('slim-feature-${feature.name}'),
                   checkKey: ValueKey('slim-check-${feature.name}'),
                   icon: feature.icon,

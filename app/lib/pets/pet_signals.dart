@@ -12,6 +12,7 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../custom/custom_flags.dart';
 import '../feel/feel.dart';
 import '../notify/chat_alerts.dart';
 import '../performance/performance_state.dart';
@@ -810,7 +811,9 @@ final petCarryingProvider = NotifierProvider<FlagController, bool>(() => FlagCon
 /// inbox and notifications).
 final petSignalsProvider = Provider<PetSignals>((ref) {
   final rawFocus = ref.watch(petFocusProvider);
-  final skipDsBot = ref.watch(dsBotSessionFilterProvider);
+  final skipDsBot = CustomFlags.enableBots
+      ? ref.watch(dsBotSessionFilterProvider)
+      : (HostRef _, String _) => false;
   final focus = rawFocus != null && skipDsBot(rawFocus.host, rawFocus.sessionId) ? null : rawFocus;
   final runs = [
     for (final r in ref.watch(petRunsProvider))

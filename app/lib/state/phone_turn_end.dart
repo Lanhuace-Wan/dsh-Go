@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../companion/companion_agent_phone_tools.dart' show companionPhoneWindow;
+import '../custom/custom_flags.dart';
 import '../notify/chat_alerts.dart';
 import '../notify/notify_channel.dart';
 import '../l10n/l10n.dart';
@@ -293,7 +294,7 @@ class PhoneTurnEndController extends Notifier<void> {
     final companion = companionPhoneWindow(session);
     final reopen = ref.read(phoneReturnPrefProvider) && !ref.read(appForegroundProvider) &&
         (companion == null || companion == 'room');
-    final bot = companion == null && ref.read(dsBotSessionFilterProvider)(HostRef.local, session);
+    final bot = CustomFlags.enableBots && companion == null && ref.read(dsBotSessionFilterProvider)(HostRef.local, session);
     final result = await ref.read(phoneChannelProvider).finishTask(
       taskId: id, sessionId: session, host: HostRef.local.encode(), reopen: reopen,
       runId: task.endedRunId, generation: task.endedGeneration, appOnly: bot,
@@ -442,7 +443,7 @@ class PhoneTurnEndController extends Notifier<void> {
     final taskId = link.taskId!;
     final reopen = ref.read(phoneReturnPrefProvider) && !ref.read(appForegroundProvider);
     // DS Bot's conversations live in their room, not the chat: just the app.
-    final bot = ref.read(dsBotSessionFilterProvider)(alert.host, alert.sessionId);
+    final bot = CustomFlags.enableBots && ref.read(dsBotSessionFilterProvider)(alert.host, alert.sessionId);
     final channel = ref.read(phoneChannelProvider);
     return () async {
       final result = await channel.finishTask(
