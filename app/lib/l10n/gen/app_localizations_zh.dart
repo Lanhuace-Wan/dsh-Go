@@ -7345,7 +7345,7 @@ class L10nZh extends L10n {
   String get companionLocalUnavailable => '本机引擎暂时打不开伙伴会话，请检查引擎和伙伴预设。';
 
   @override
-  String get companionLocalModelUnavailable => '本机引擎用不了她之前选的模型，去检查一下模型设置。';
+  String get companionLocalModelUnavailable => '本机引擎用不了你的伙伴之前选的模型，去检查一下模型设置。';
 
   @override
   String get companionContinuedOnPhone => '主机没收到这句，这一轮先用轻量模式接上了。';
@@ -7362,10 +7362,10 @@ class L10nZh extends L10n {
   String get companionTitle => '伙伴小屋';
 
   @override
-  String get companionEntrySubtitle => '和她待一会儿';
+  String get companionEntrySubtitle => '和你的伙伴待一会儿';
 
   @override
-  String get companionDefaultName => '她';
+  String get companionDefaultName => '你的伙伴';
 
   @override
   String companionInputHint(String name) {
@@ -7385,10 +7385,10 @@ class L10nZh extends L10n {
   String get companionAssistantChoose => '选择默认数字助理';
 
   @override
-  String get companionAssistantChooseHint => '在系统设置里把「DSH Go 小屋伙伴」设为默认助理，就能用手势或按键随时叫她。';
+  String get companionAssistantChooseHint => '在系统设置里把「DSH Go 小屋伙伴」设为默认助理，就能用手势或按键随时叫出你的伙伴。';
 
   @override
-  String get companionAssistantSelected => '她已经是默认助理了，点这里可以换回别的。';
+  String get companionAssistantSelected => '你的伙伴已经是默认助理了，点这里可以换回别的。';
 
   @override
   String get companionAssistantSettingsMissing => '打不开助理选择页，去系统设置搜「默认数字助理」就能改。';
@@ -7406,7 +7406,7 @@ class L10nZh extends L10n {
   String get companionAssistantCalendarAccess => '允许读取日历';
 
   @override
-  String get companionAssistantCalendarHint => '允许她和手机工具查看可见日程，查询结果会发给当前模型。';
+  String get companionAssistantCalendarHint => '允许你的伙伴和手机工具查看可见日程，查询结果会发给当前模型。';
 
   @override
   String get companionAssistantCalendarAllowed => '已允许读取日程，点此去系统权限里随时撤回。';
@@ -7415,7 +7415,7 @@ class L10nZh extends L10n {
   String get companionAssistantAppPermissions => '打开系统应用权限';
 
   @override
-  String get companionStop => '让她停下';
+  String get companionStop => '让你的伙伴停下';
 
   @override
   String get companionSend => '发送';
@@ -7436,7 +7436,7 @@ class L10nZh extends L10n {
   String get companionLogTitle => '聊天记录';
 
   @override
-  String get companionContextUnsupported => '这台主机版本太旧，传不过去她的设定和记忆，只能发你说的话。升级主机或切轻量模式就好。';
+  String get companionContextUnsupported => '这台主机版本太旧，传不过去你的伙伴的设定和记忆，只能发你说的话。升级主机或切轻量模式就好。';
 
   @override
   String get companionLogEmpty => '还没有说过话。';
@@ -7462,7 +7462,7 @@ class L10nZh extends L10n {
   String get companionLogFilterMedia => '图片和文件';
 
   @override
-  String get companionLogFilterScreen => '她看屏说的';
+  String get companionLogFilterScreen => '你的伙伴看屏说的';
 
   @override
   String get companionLogSearch => '搜索聊天记录';
@@ -7483,7 +7483,7 @@ class L10nZh extends L10n {
   String get companionLogHalf => '半屏看记录';
 
   @override
-  String get companionOrbFrameHint => '拖动挪她，双指缩放';
+  String get companionOrbFrameHint => '拖动调整位置，双指缩放';
 
   @override
   String get companionOrbFrameReset => '复位';
@@ -7501,7 +7501,7 @@ class L10nZh extends L10n {
   String get companionMenuRestartHint => '开始一段新对话';
 
   @override
-  String get companionMenuRestartConfirm => '她会忘掉这段新聊的，不过旧记录还留在主机上不会删。';
+  String get companionMenuRestartConfirm => '你的伙伴会忘掉这段新聊的，不过旧记录还留在主机上不会删。';
 
   @override
   String get companionMenuRemovePack => '移除素材';
@@ -7515,16 +7515,16 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get companionSetupTitle => '把她接回家';
+  String get companionSetupTitle => '迎接你的伙伴';
 
   @override
-  String get companionSetupBody => '角色素材不占安装包体积，选个素材包（zip）导入就能见她啦。';
+  String get companionSetupBody => '角色素材不占安装包体积，选个素材包（zip）导入就能见到你的伙伴。';
 
   @override
   String get companionSetupImport => '导入素材包';
 
   @override
-  String get companionFailedTitle => '她没能出来';
+  String get companionFailedTitle => '你的伙伴没能出来';
 
   @override
   String companionFailedBody(String reason) {
@@ -7532,7 +7532,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get companionFailedBodyPlain => '她刚才没加载出来。先重试，还不行再重新导入素材包。';
+  String get companionFailedBodyPlain => '你的伙伴刚才没加载出来。先重试，还不行再重新导入素材包。';
 
   @override
   String get companionPackBroken => '文件打不开，可能损坏了或不是素材包。';
@@ -7557,29 +7557,29 @@ class L10nZh extends L10n {
 
   @override
   String companionGreetFirst(String name) {
-    return '你好呀，我是$name。以后就住在这里了，请多指教。';
+    return '你好，我是$name。以后就在这里陪你，随时找我。';
   }
 
   @override
-  String get companionGreetMorning => '早呀，今天也要好好吃早饭。';
+  String get companionGreetMorning => '早，今天打算先忙什么？';
 
   @override
-  String get companionGreetNoon => '中午啦，吃过饭了吗？';
+  String get companionGreetNoon => '中午了，记得按时吃饭。';
 
   @override
-  String get companionGreetAfternoon => '下午好，我刚才在发呆。';
+  String get companionGreetAfternoon => '下午好，状态怎么样？';
 
   @override
-  String get companionGreetEvening => '晚上好，今天过得怎么样？';
+  String get companionGreetEvening => '晚上好，今天过得还好吗？';
 
   @override
-  String get companionGreetLate => '这么晚还没睡呀？';
+  String get companionGreetLate => '这么晚了还没休息？注意节奏。';
 
   @override
-  String get companionGreetLong => '好久不见，我还以为你把我忘啦。';
+  String get companionGreetLong => '好久不见，最近忙什么呢？';
 
   @override
-  String get companionGreetBack => '嗯？又回来啦。';
+  String get companionGreetBack => '回来了，有事直接说。';
 
   @override
   String get companionGreetEasterEgg => '刚才听见你在关于页敲了十下门……找到藏起来的船票啦？';
@@ -7611,73 +7611,73 @@ class L10nZh extends L10n {
   String get companionWake => '嗯……我没睡着，就是眯了一下。';
 
   @override
-  String get companionPat1 => '嘿嘿……再摸一会儿也可以。';
+  String get companionPat1 => '嗯，挺放松的。';
 
   @override
-  String get companionPat2 => '唔，好舒服。';
+  String get companionPat2 => '这一下很解压。';
 
   @override
-  String get companionPat3 => '头发要被你弄乱啦。';
+  String get companionPat3 => '别把发型揉乱了。';
 
   @override
-  String get companionTapHead1 => '怎么啦？';
+  String get companionTapHead1 => '怎么了？';
 
   @override
-  String get companionTapHead2 => '嗯？';
+  String get companionTapHead2 => '嗯，在听。';
 
   @override
-  String get companionTapFace1 => '别戳脸啦。';
+  String get companionTapFace1 => '别戳啦。';
 
   @override
-  String get companionTapFace2 => '哇，手好凉。';
+  String get companionTapFace2 => '有事直接说就行。';
 
   @override
-  String get companionTapFace3 => '我脸上有东西吗？';
+  String get companionTapFace3 => '我在呢，需要帮忙吗？';
 
   @override
-  String get companionTapBody1 => '哎，吓我一跳。';
+  String get companionTapBody1 => '怎么突然点我？';
 
   @override
-  String get companionTapBody2 => '干嘛呀？';
+  String get companionTapBody2 => '找我有事？';
 
   @override
-  String get companionTapBody3 => '围裙刚洗过的！';
+  String get companionTapBody3 => '随时待命。';
 
   @override
-  String get companionTapTail1 => '尾巴不可以随便碰！';
+  String get companionTapTail1 => '别乱碰这里。';
 
   @override
-  String get companionTapTail2 => '呀，好痒。';
+  String get companionTapTail2 => '有点痒。';
 
   @override
-  String get companionTapTail3 => '这可是很重要的尾巴。';
+  String get companionTapTail3 => '稍微注意点分寸。';
 
   @override
-  String get companionTapLegs1 => '地上有什么吗？';
+  String get companionTapLegs1 => '下面有什么吗？';
 
   @override
-  String get companionTapLegs2 => '你在看哪里呀。';
+  String get companionTapLegs2 => '怎么突然看这边？';
 
   @override
-  String get companionTease1 => '别闹了，头都晕了。';
+  String get companionTease1 => '别一直戳了。';
 
   @override
-  String get companionTease2 => '再戳就不理你了！';
+  String get companionTease2 => '再点我要罢工了。';
 
   @override
-  String get companionTease3 => '你是不是很闲？';
+  String get companionTease3 => '看来你现在挺有空？';
 
   @override
-  String get companionShake1 => '哇啊，别摇啦！';
+  String get companionShake1 => '别摇了，画面都在晃。';
 
   @override
-  String get companionShake2 => '头好晕……水都晃起来了。';
+  String get companionShake2 => '晃得有点晕了。';
 
   @override
-  String get companionShake3 => '再摇我要吐泡泡了！';
+  String get companionShake3 => '停一下，先稳一稳。';
 
   @override
-  String get companionShakeDizzy => '头好晕……世界在转。';
+  String get companionShakeDizzy => '有点晕，缓两秒。';
 
   @override
   String get companionStatusIdle => '在发呆';
@@ -7701,16 +7701,16 @@ class L10nZh extends L10n {
   String get companionListening => '在听…';
 
   @override
-  String get companionTouchHint => '摸摸她的头试试';
+  String get companionTouchHint => '点一点你的伙伴试试';
 
   @override
-  String get companionArriving => '她正在游过来…';
+  String get companionArriving => '你的伙伴正在过来…';
 
   @override
   String get companionPrivacyLine => '素材只存在这台手机上，聊天走当前主机。';
 
   @override
-  String get companionMemoryTitle => '她记得的事';
+  String get companionMemoryTitle => '你的伙伴记得的事';
 
   @override
   String get companionMemoryCard => '卡片';
@@ -7722,7 +7722,7 @@ class L10nZh extends L10n {
   String get companionMemoryDiary => '日记';
 
   @override
-  String get companionMemoryImpression => '她对你的印象';
+  String get companionMemoryImpression => '你的伙伴对你的印象';
 
   @override
   String get companionMemorySearchTitle => '记忆检索';
@@ -7766,16 +7766,16 @@ class L10nZh extends L10n {
   String get companionMemoryForget => '忘掉';
 
   @override
-  String get companionMemoryForgetTitle => '让她忘掉这件事？';
+  String get companionMemoryForgetTitle => '让你的伙伴忘掉这件事？';
 
   @override
   String get companionMemoryEmpty => '还没有记下什么';
 
   @override
-  String get companionMemoryEmptyHint => '聊过的事她会慢慢记住；想让她特别记牢的，直接写在这里就行。';
+  String get companionMemoryEmptyHint => '聊过的事你的伙伴会慢慢记住；想让你的伙伴特别记牢的，直接写在这里就行。';
 
   @override
-  String get companionMemoryUnsupported => '这台主机还不能保存她的记忆';
+  String get companionMemoryUnsupported => '这台主机还不能保存你的伙伴的记忆';
 
   @override
   String get companionMemoryUnsupportedHint => 'DSH Remote 中继暂不支持，或这台主机的 dsh-go 桥接太旧。';
@@ -7805,31 +7805,31 @@ class L10nZh extends L10n {
   String get companionStatusResting => '在软垫上歇着';
 
   @override
-  String get companionSnack1 => '啊呜——好吃！';
+  String get companionSnack1 => '味道不错，谢了。';
 
   @override
-  String get companionSnack2 => '是海苔味的，谢谢你。';
+  String get companionSnack2 => '刚好补充点能量。';
 
   @override
-  String get companionSnack3 => '嗯……我还能再吃一块吗？';
+  String get companionSnack3 => '挺合口味的。';
 
   @override
-  String get companionPlay1 => '嘿，接住啦！';
+  String get companionPlay1 => '接住了。';
 
   @override
-  String get companionPlay2 => '泡泡软软的，好好玩。';
+  String get companionPlay2 => '活动一下挺轻松。';
 
   @override
-  String get companionPlay3 => '它又飘回去了。';
+  String get companionPlay3 => '再来一次。';
 
   @override
-  String get companionRest1 => '那我在这儿靠一会儿。';
+  String get companionRest1 => '那我在这儿歇一会儿。';
 
   @override
-  String get companionRest2 => '你说，我听着呢。';
+  String get companionRest2 => '你说，我听着。';
 
   @override
-  String get companionTouchHintHome => '点点贝壳、泡泡和软垫，点心还能拖到她嘴边';
+  String get companionTouchHintHome => '可以点击小屋里的物品和你的伙伴互动';
 
   @override
   String get companionMenuMode => '对话方式';
@@ -7847,7 +7847,7 @@ class L10nZh extends L10n {
   String get companionModeFullHint => '主机上的 DSH 引擎，带工具和手机操控';
 
   @override
-  String get companionModelTitle => '她的模型';
+  String get companionModelTitle => '伙伴的模型';
 
   @override
   String get companionModelFullHint => '看屏吐槽、整理记忆也用它';
@@ -7886,10 +7886,10 @@ class L10nZh extends L10n {
   String get companionMenuRestartLightHint => '开始新对话，保留旧记录';
 
   @override
-  String get companionMenuRestartLightConfirm => '开始一段新对话。她记得的事和旧聊天记录都会保留。';
+  String get companionMenuRestartLightConfirm => '开始一段新对话。你的伙伴记得的事和旧聊天记录都会保留。';
 
   @override
-  String get companionInviteRest => '要不要陪我在软垫上歇一会儿？';
+  String get companionInviteRest => '要不要一起歇一会儿？';
 
   @override
   String get companionInviteAccept => '好呀';
@@ -7904,16 +7904,16 @@ class L10nZh extends L10n {
   String get companionInviteYes2 => '那我先躺好啦，你也放松点。';
 
   @override
-  String get companionMenuPace => '她多主动';
+  String get companionMenuPace => '主动程度';
 
   @override
-  String get companionPaceHint => '她只在你安静陪着时偶尔开口（邀你歇歇或聊别的对话）。深夜不打扰，每次进门最多邀一次。';
+  String get companionPaceHint => '你的伙伴只在你安静停留时偶尔开口（邀你歇歇或聊别的对话）。深夜不打扰，每次进入最多邀一次。';
 
   @override
   String get companionPaceQuiet => '安静';
 
   @override
-  String get companionPaceQuietHint => '不主动开口，你找她时才说话';
+  String get companionPaceQuietHint => '不主动开口，你找你的伙伴时才说话';
 
   @override
   String get companionPaceRare => '偶尔';
@@ -7934,25 +7934,25 @@ class L10nZh extends L10n {
   String get companionPaceChattyHint => '一天最多 12 次，至少隔半小时';
 
   @override
-  String get companionSetupBundled => '接她回家';
+  String get companionSetupBundled => '迎接你的伙伴';
 
   @override
-  String get companionSetupBodyBundled => '她已经打包在 App 里了，点一下就到，素材只解压到本机。也支持导入其他素材包或 Live2D 模型 zip。';
+  String get companionSetupBodyBundled => '你的伙伴已经打包在 App 里了，点一下就到，素材只解压到本机。也支持导入其他素材包或 Live2D 模型 zip。';
 
   @override
   String get companionSetupImportOther => '导入别的素材包';
 
   @override
-  String get companionMenuRemoveConfirmBundled => '只删本机解压的角色素材，聊天记录都在。随时可以再把她接回来。';
+  String get companionMenuRemoveConfirmBundled => '只删本机解压的角色素材，聊天记录都在。随时可以再把你的伙伴接回来。';
 
   @override
-  String get companionHug1 => '唔……抱抱。';
+  String get companionHug1 => '辛苦了，歇会儿吧。';
 
   @override
-  String get companionHug2 => '被你这样抱着，好安心。';
+  String get companionHug2 => '我在呢，随时可以聊聊。';
 
   @override
-  String get companionHug3 => '再抱一会儿，就一会儿。';
+  String get companionHug3 => '稍微缓口气。';
 
   @override
   String get companionBondTitle => '你们的关系';
@@ -7991,10 +7991,10 @@ class L10nZh extends L10n {
   String get companionCloser5 => '不知不觉，已经很习惯有你在了。';
 
   @override
-  String get companionPatClose => '最喜欢被你摸头了。';
+  String get companionPatClose => '谢啦，感觉状态不错。';
 
   @override
-  String get companionHugClose => '抱紧一点也没关系哦。';
+  String get companionHugClose => '放心，我一直都在。';
 
   @override
   String get companionTaskDoneUntitled => '你那边的任务跑完啦。';
@@ -8006,31 +8006,31 @@ class L10nZh extends L10n {
   String get companionTaskOpen => '去看看';
 
   @override
-  String get companionMenuSignals => '她会提起什么';
+  String get companionMenuSignals => '会提起什么';
 
   @override
-  String get companionAlwaysOn => '她一直在';
+  String get companionAlwaysOn => '伙伴一直在';
 
   @override
-  String get companionAlwaysOnHint => '离开小屋她也在通知栏陪着你，可以直接回她一句。';
+  String get companionAlwaysOnHint => '离开小屋后你的伙伴也在通知栏陪着你，可以直接回一句。';
 
   @override
-  String get companionAlwaysOnRunning => '她在通知栏里陪着你';
+  String get companionAlwaysOnRunning => '你的伙伴在通知栏里陪着你';
 
   @override
-  String get companionAlwaysOnNoNotify => '通知被关了，打开后才能在通知栏里回她';
+  String get companionAlwaysOnNoNotify => '通知被关了，打开后才能在通知栏里回复你的伙伴';
 
   @override
   String get companionAlwaysOnFailed => '这次没能留下来，再开一次试试';
 
   @override
-  String get companionSignalsHint => '这些悄悄话只在小屋里说，不发给模型。频率跟「她多主动」共用配额，深夜不说话，选「安静」则闭麦。';
+  String get companionSignalsHint => '这些提示只在小屋里说，不发给模型。频率跟「主动程度」共用配额，深夜不说话，选「安静」则闭麦。';
 
   @override
   String get companionSignalState => '留意别的对话';
 
   @override
-  String get companionSignalStateHint => '这台主机上别的对话跑完或出错时，她心里有数';
+  String get companionSignalStateHint => '这台主机上别的对话跑完或出错时，你的伙伴心里有数';
 
   @override
   String get companionSignalSpeech => '提一句';
@@ -8042,13 +8042,13 @@ class L10nZh extends L10n {
   String get companionSignalVoice => '用声音说出来';
 
   @override
-  String get companionSignalVoiceHint => '她的声音开着时，把这句读出来';
+  String get companionSignalVoiceHint => '伙伴的声音开着时，把这句读出来';
 
   @override
   String get companionSignalNight => '深夜提醒你休息';
 
   @override
-  String get companionSignalNightHint => '深夜在小屋里待了一阵，她轻轻提醒一次';
+  String get companionSignalNightHint => '深夜在小屋里待了一阵，你的伙伴提醒你休息一次';
 
   @override
   String get companionSignalLateUse => '这么晚了还陪着我……要不要早点歇一会儿？';
@@ -8057,10 +8057,10 @@ class L10nZh extends L10n {
   String get companionRecallTitle => '完整模式里自动想起记忆';
 
   @override
-  String get companionRecallHint => '打开时换一段新对话；改动她记得的事会自动关掉';
+  String get companionRecallHint => '打开时换一段新对话；改动你的伙伴记得的事会自动关掉';
 
   @override
-  String get companionRecallConfirm => '开启后，完整模式每次回复都会带上她确认的记忆（最多 12 条），并开启一段新对话（旧对话保留在列表里）。改动记忆后会自动关闭，届时可重开。';
+  String get companionRecallConfirm => '开启后，完整模式每次回复都会带上你的伙伴确认的记忆（最多 12 条），并开启一段新对话（旧对话保留在列表里）。改动记忆后会自动关闭，届时可重开。';
 
   @override
   String get companionRecallTurnOn => '打开';
@@ -8087,10 +8087,10 @@ class L10nZh extends L10n {
   String get companionRecallStopped => '记忆有变动，自动想起已暂停并换了新对话，需要时在菜单里重开就行。';
 
   @override
-  String get companionMenuVoice => '她的声音';
+  String get companionMenuVoice => '伙伴的声音';
 
   @override
-  String get companionMenuVoiceHint => '用手机自带的语音读出她说的话';
+  String get companionMenuVoiceHint => '用手机自带的语音读出你的伙伴说的话';
 
   @override
   String get companionVoiceHello => '你好呀，这是我的声音。喜欢的话就留着吧。';
@@ -8102,10 +8102,10 @@ class L10nZh extends L10n {
   String get companionWidgetWaiting => '在小屋里等你';
 
   @override
-  String get companionVoiceOn => '让她出声';
+  String get companionVoiceOn => '让你的伙伴出声';
 
   @override
-  String get companionVoiceOffHint => '打开时她会先用选好的声音打个招呼。';
+  String get companionVoiceOffHint => '打开时你的伙伴会先用选好的声音打个招呼。';
 
   @override
   String get companionVoiceOff => '关';
@@ -8174,7 +8174,7 @@ class L10nZh extends L10n {
   String get companionVoiceBody => '请求体';
 
   @override
-  String get companionVoiceBodyHelper => '{text} 会换成她要说的话';
+  String get companionVoiceBodyHelper => '{text} 会换成你的伙伴要说的话';
 
   @override
   String get companionVoiceField => '音频字段';
@@ -8183,7 +8183,7 @@ class L10nZh extends L10n {
   String get companionVoiceFieldHelper => '返回 JSON 时填音频字段路径（如 data.audio，支持 base64 或链接）；直接返回音频流则留空';
 
   @override
-  String get companionVoicePrivacy => '她要说的话会发给你填的这个服务。';
+  String get companionVoicePrivacy => '你的伙伴要说的话会发给你填的这个服务。';
 
   @override
   String get companionVoicePreview => '试听';
@@ -8206,7 +8206,7 @@ class L10nZh extends L10n {
   String get companionVoiceFallback => '外接的声音这次没连上，先用了手机自带的声音';
 
   @override
-  String get companionGreetFirstNameless => '你好呀，以后我就住在这里了，请多指教。';
+  String get companionGreetFirstNameless => '你好，以后我就在这里陪你，随时找我。';
 
   @override
   String companionRenamed(String name) {
@@ -8234,7 +8234,7 @@ class L10nZh extends L10n {
   String get companionVoiceStyle => '说话风格';
 
   @override
-  String get companionVoiceStyleHelper => '描述她说话的语气，服务会照着读；留空用默认的温柔少女音';
+  String get companionVoiceStyleHelper => '描述你的伙伴说话的语气，服务会照着读；留空用默认自然语音';
 
   @override
   String get companionVoiceFemale => '女声';
@@ -8255,7 +8255,7 @@ class L10nZh extends L10n {
   String get companionCloneRecording => '录音';
 
   @override
-  String get companionCloneHelper => '选 5–30 秒单人干声（mp3/wav，≤7 MB），仅限本人或已获授权的声音。她每次开口都会把这段样本发给小米。';
+  String get companionCloneHelper => '选 5–30 秒单人干声（mp3/wav，≤7 MB），仅限本人或已获授权的声音。你的伙伴每次开口都会把这段样本发给小米。';
 
   @override
   String get companionCloneNone => '还没有录音';
@@ -8286,7 +8286,7 @@ class L10nZh extends L10n {
   String get companionCloneFailed => '没能读取这段录音。';
 
   @override
-  String get companionMenuPersona => '她的设定';
+  String get companionMenuPersona => '伙伴的设定';
 
   @override
   String get companionPersonaName => '名字';
@@ -8295,7 +8295,7 @@ class L10nZh extends L10n {
   String get companionPersonaNameHelper => '留空用素材包里的名字';
 
   @override
-  String get companionPersonaCallMe => '她怎么叫你';
+  String get companionPersonaCallMe => '怎么称呼你';
 
   @override
   String get companionPersonaCallMeHint => '比如 小周';
@@ -8307,7 +8307,7 @@ class L10nZh extends L10n {
   String get companionPersonaText => '人设';
 
   @override
-  String get companionPersonaTextLabel => '她是谁、怎么说话';
+  String get companionPersonaTextLabel => '角色身份与说话风格';
 
   @override
   String get companionPersonaTextHelper => '性格、身份、口癖和雷区随你写，只有表情动作的标记格式由 App 自动补上。';
@@ -8316,7 +8316,7 @@ class L10nZh extends L10n {
   String get companionPersonaReset => '恢复默认';
 
   @override
-  String get companionPersonaFooter => '轻量模式下一句生效；完整模式会在你下次发消息时告诉她。';
+  String get companionPersonaFooter => '轻量模式下一句生效；完整模式会在你下次发消息时告诉你的伙伴。';
 
   @override
   String get companionMenuMoves => '动作和表情';
@@ -8325,7 +8325,7 @@ class L10nZh extends L10n {
   String get companionMovesHint => '模型自带的表情和动作：开启的会交给 AI 自由发挥（各最多 24 个，按顺序）。点名字改叫法，点 ▶ 现场试效果。';
 
   @override
-  String get companionMovesNone => '这个模型没有自带的表情和动作，她用的是内置的那些。';
+  String get companionMovesNone => '这个模型没有自带的表情和动作，你的伙伴用的是内置的那些。';
 
   @override
   String get companionMovesRename => '改个叫法';
@@ -8346,7 +8346,7 @@ class L10nZh extends L10n {
   String get companionMenuAdapt => '适配这个模型';
 
   @override
-  String get companionAdaptHint => '用你的模型（按次计费）帮她认清转头、眨眼、表情和触摸区。\n\n仅发送模型名、参数/动作/部件名、你的备注和当前适配表，绝不传模型文件和贴图。';
+  String get companionAdaptHint => '用你的模型（按次计费）帮你的伙伴认清转头、眨眼、表情和触摸区。\n\n仅发送模型名、参数/动作/部件名、你的备注和当前适配表，绝不传模型文件和贴图。';
 
   @override
   String get companionAdaptOffer => '新模型需要用你的模型适配一次（按次计费，只发参数和动作名，不传模型文件）。之后导入会自动适配，菜单里可关。';
@@ -8551,7 +8551,7 @@ class L10nZh extends L10n {
   String get companionMemoryUsageEmpty => '还没有记录到用量';
 
   @override
-  String get companionMemoryHostUnsupported => '这台主机版本有点旧，暂时存不下她的记忆，升级主机就好。';
+  String get companionMemoryHostUnsupported => '这台主机版本有点旧，暂时存不下你的伙伴的记忆，升级主机就好。';
 
   @override
   String get companionMemoryPostponedDone => '好，那等你定了新时间再说。';
@@ -9600,13 +9600,13 @@ class L10nZh extends L10n {
   String get companionScreen => '陪你看屏幕';
 
   @override
-  String get companionScreenHint => '她跟着你看屏幕，看到有意思的就搭句话。截图和屏幕原文不保存。';
+  String get companionScreenHint => '你的伙伴跟着你看屏幕，看到有意思的就搭句话。截图和屏幕原文不保存。';
 
   @override
-  String get companionScreenSwitch => '让她陪你看';
+  String get companionScreenSwitch => '让你的伙伴陪你看';
 
   @override
-  String get companionScreenNeedsAccess => '要先打开手机操控的无障碍，或者允许她录屏';
+  String get companionScreenNeedsAccess => '要先打开手机操控的无障碍，或者允许你的伙伴录屏';
 
   @override
   String get companionScreenAllowProjection => '允许录屏';
@@ -9619,7 +9619,7 @@ class L10nZh extends L10n {
 
   @override
   String companionScreenMuted(String time) {
-    return '她先安静到 $time';
+    return '你的伙伴先安静到 $time';
   }
 
   @override
@@ -9637,13 +9637,13 @@ class L10nZh extends L10n {
   String get companionScreenStatusBlind => '看不到屏幕，点开授权';
 
   @override
-  String get companionScreenStatusAway => '要先打开「她一直在」';
+  String get companionScreenStatusAway => '要先打开「伙伴一直在」';
 
   @override
   String get companionScreenVision => '也看画面';
 
   @override
-  String get companionScreenVisionHint => '不只读文字，也把画面连同最近几句聊天发给能看图的模型，好让她接得上话。发出前先在本机做隐私检查，图片不保存。';
+  String get companionScreenVisionHint => '不只读文字，也把画面连同最近几句聊天发给能看图的模型，好让你的伙伴接得上话。发出前先在本机做隐私检查，图片不保存。';
 
   @override
   String get companionScreenVisionTextOnly => '当前方式只能读文字；要看图得开无障碍截图和本机 OCR。';
@@ -9655,7 +9655,7 @@ class L10nZh extends L10n {
   String get companionScreenMemory => '看屏时的事也记住';
 
   @override
-  String get companionScreenMemoryHint => '一起看到的事、她说的话和你的回应，会记成你们的共同回忆和她的日记';
+  String get companionScreenMemoryHint => '一起看到的事、你的伙伴说的话和你的回应，会记成共同回忆和日记';
 
   @override
   String get companionScreenMemoryNotSaved => '这个选择没能保存，重启后可能会恢复原样';
@@ -9711,7 +9711,7 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get companionScreenUsageAccess => '让她知道你在用哪个 App';
+  String get companionScreenUsageAccess => '让你的伙伴知道你在用哪个 App';
 
   @override
   String get companionScreenUsageAccessHint => '录屏方式要靠它知道你在用哪个 App';
@@ -9727,10 +9727,10 @@ class L10nZh extends L10n {
   }
 
   @override
-  String get companionNotices => '她会留意你的通知';
+  String get companionNotices => '留意你的通知';
 
   @override
-  String get companionNoticesHint => '你选的 App 来了通知，她看一眼，值得说的才开口';
+  String get companionNoticesHint => '你选的 App 来了通知，你的伙伴看一眼，值得说的才开口';
 
   @override
   String get companionNoticesNeedsAccess => '还差一步：允许 DSH Go 读取通知';
@@ -9739,7 +9739,7 @@ class L10nZh extends L10n {
   String get companionNoticesAllow => '去授权';
 
   @override
-  String get companionNoticesApps => '她看哪些 App';
+  String get companionNoticesApps => '查看哪些 App';
 
   @override
   String get companionNoticesAppsEmpty => '开启后收到过通知的 App 会出现在这里';
@@ -9754,11 +9754,11 @@ class L10nZh extends L10n {
 
   @override
   String companionNoticesToday(int received, int said) {
-    return '今天收到 $received 条 · 她说了 $said 次';
+    return '今天收到 $received 条 · 你的伙伴说了 $said 次';
   }
 
   @override
-  String get companionNoticesFooter => '只把你选的 App 通知发给她用的模型（目前为 DeepSeek）。原文不存，只留她记下的近况（记忆页可删），本机仅存条数、用量和去重标记。锁屏时不看。';
+  String get companionNoticesFooter => '只把你选的 App 通知发给你的伙伴用的模型（目前为 DeepSeek）。原文不存，只留记下的近况（记忆页可删），本机仅存条数、用量和去重标记。锁屏时不看。';
 
   @override
   String get companionNoticesFailed => '没改成，再试一次';
@@ -9767,7 +9767,7 @@ class L10nZh extends L10n {
   String get companionNoticeLevelOff => '不看';
 
   @override
-  String get companionNoticeLevelOffHint => '这个 App 的通知她不读';
+  String get companionNoticeLevelOffHint => '这个 App 的通知你的伙伴不读';
 
   @override
   String get companionNoticeLevelGlance => '看一眼';
@@ -9779,7 +9779,7 @@ class L10nZh extends L10n {
   String get companionNoticeLevelRemember => '会记住';
 
   @override
-  String get companionNoticeLevelRememberHint => '值得记的近况，她会记下来';
+  String get companionNoticeLevelRememberHint => '值得记的近况，你的伙伴会记下来';
 
   @override
   String get companionMemoryAll => '全部';
@@ -9791,16 +9791,16 @@ class L10nZh extends L10n {
   String get companionMemoryNoticesClear => '全部清掉';
 
   @override
-  String get companionMemoryNoticesClearTitle => '让她忘掉通知里看到的事？';
+  String get companionMemoryNoticesClearTitle => '让你的伙伴忘掉通知里看到的事？';
 
   @override
-  String get companionMemoryNoticesClearBody => '她从通知里记下的近况都会删掉，同样的事以后也不再记。';
+  String get companionMemoryNoticesClearBody => '你的伙伴从通知里记下的近况都会删掉，同样的事以后也不再记。';
 
   @override
   String get companionPanelCompany => '陪伴';
 
   @override
-  String get companionPanelHer => '她';
+  String get companionPanelHer => '你的伙伴';
 
   @override
   String get companionPanelTalk => '对话';
@@ -9809,7 +9809,7 @@ class L10nZh extends L10n {
   String get companionPanelMore => '更多';
 
   @override
-  String get companionDrawerHere => '她一直在';
+  String get companionDrawerHere => '伙伴一直在';
 
   @override
   String get companionDrawerRoom => '伙伴小屋';
@@ -9824,7 +9824,7 @@ class L10nZh extends L10n {
   String get companionTabTasks => '交代';
 
   @override
-  String get companionTabHer => '她';
+  String get companionTabHer => '伙伴';
 
   @override
   String companionDrawerReminderToday(String time) {
@@ -9879,36 +9879,36 @@ class L10nZh extends L10n {
   String get companionRosterAdd => '添加伙伴';
 
   @override
-  String get companionRosterBring => '请她进小屋';
+  String get companionRosterBring => '请你的伙伴进小屋';
 
   @override
   String get companionRosterRemove => '从手机上移除';
 
   @override
   String companionRosterRemoveConfirm(String name) {
-    return '把「$name」从这台手机上移除？她的文件会删掉，记忆和提醒还在。';
+    return '把「$name」从这台手机上移除？对应的角色文件会删掉，记忆和提醒还在。';
   }
 
   @override
-  String get companionMemoryPaused => '她现在没法自己记下新的事';
+  String get companionMemoryPaused => '你的伙伴现在没法自己记下新的事';
 
   @override
   String get companionMemoryPausedKey => '轻量模式要先在手机上填好模型的 key';
 
   @override
-  String get companionMemoryPausedModel => '她的会话还没选好模型';
+  String get companionMemoryPausedModel => '你的伙伴的会话还没选好模型';
 
   @override
   String get companionMemoryPausedTools => '这个模型用不了记忆工具，换一个试试';
 
   @override
-  String get companionMemoryPausedHost => '连不上主机；连上以后，下次聊天时她会接着记';
+  String get companionMemoryPausedHost => '连不上主机；连上以后，下次聊天时你的伙伴会接着记';
 
   @override
-  String get companionFloatSetup => '去小屋把她安顿好';
+  String get companionFloatSetup => '去小屋把你的伙伴安顿好';
 
   @override
-  String get companionFloatNotReady => '她还没准备好，去小屋看看';
+  String get companionFloatNotReady => '你的伙伴还没准备好，去小屋看看';
 
   @override
   String get companionFloatCheckTurn => '没接上，去小屋看看这一轮';
@@ -10017,7 +10017,7 @@ class L10nZh extends L10n {
 
   @override
   String companionBindSessionConfirmBody(String title) {
-    return '小屋会切到「$title」继续聊，当前对话会归档保留在主机上。若你曾让她忘过某些事，旧对话里原本说过的内容仍会留着。';
+    return '小屋会切到「$title」继续聊，当前对话会归档保留在主机上。若你曾让你的伙伴忘过某些事，旧对话里原本说过的内容仍会留着。';
   }
 
   @override
@@ -13824,7 +13824,7 @@ class L10nZh extends L10n {
   String get easterEggBadgeCabinDesc => '伙伴小屋里有了住客，秘密也多了一个人分享';
 
   @override
-  String get easterEggBadgeCabinHint => '线索：去「伙伴小屋」请一位伙伴住进来，听听她怎么说';
+  String get easterEggBadgeCabinHint => '线索：去「伙伴小屋」请一位伙伴住进来，听听你的伙伴怎么说';
 
   @override
   String get easterEggBadgeVoyagerTitle => '远海造访者';
@@ -13931,7 +13931,7 @@ class L10nZh extends L10n {
   String get stargazerForgedTitle => '鎏金星章已为你铸就';
 
   @override
-  String get stargazerForgedBody => '这枚星章已常驻在关于页与深海藏品匣中；下次去伙伴小屋看看，她也有一句悄悄话想对你说。';
+  String get stargazerForgedBody => '这枚星章已常驻在关于页与深海藏品匣中；下次去伙伴小屋看看，你的伙伴也有一句话想对你说。';
 
   @override
   String get stargazerEngravedAccount => '镌刻署名';
@@ -23865,7 +23865,7 @@ class L10nZh extends L10n {
   String get searchKwPetFade => '变淡,渐隐,透明,一直清晰';
 
   @override
-  String get searchKwPetOverlayShows => '悬浮伙伴,小屋里的她,像素宠物,Live2D';
+  String get searchKwPetOverlayShows => '悬浮伙伴,小屋里的伙伴,像素宠物,Live2D';
 
   @override
   String get searchKwPetOverlayFraming => '取景,全身,半身';
@@ -25401,7 +25401,7 @@ class L10nZh extends L10n {
   String get slimTitle => '精简模式';
 
   @override
-  String get slimFooter => '开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。';
+  String get slimFooter => '开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「伙伴一直在」会一起关掉。';
 
   @override
   String slimInterfaceValue(String mode) {
@@ -25415,7 +25415,7 @@ class L10nZh extends L10n {
   String get slimWhaleIsland => '鲸屿卡片';
 
   @override
-  String get slimCompanionDetail => '陪你聊天、会记得你的她';
+  String get slimCompanionDetail => '陪你聊天、会记得你的伙伴';
 
   @override
   String get slimTavernDetail => '导入角色卡，开始一段故事';
@@ -26213,13 +26213,13 @@ class L10nZh extends L10n {
   String get speechCallPausePatient => '耐心';
 
   @override
-  String get speechCallPauseHint => '说话爱停顿、常被她抢话，就选「耐心」；嫌她接得慢，选「快」。';
+  String get speechCallPauseHint => '说话爱停顿、常被你的伙伴抢话，就选「耐心」；嫌接得慢，选「快」。';
 
   @override
   String get speechCallSpeechSection => '声音和识别';
 
   @override
-  String get speechCallVoice => '她的声音';
+  String get speechCallVoice => '伙伴的声音';
 
   @override
   String get speechCallSpeechHint => '改了从下一句开始生效。';
@@ -26237,13 +26237,13 @@ class L10nZh extends L10n {
   String get speechBackdropCompanion => '伙伴';
 
   @override
-  String get speechBackdropHint => '图片会虚化、压暗，字幕看得清。选伙伴时，她会跟着声音说话。';
+  String get speechBackdropHint => '图片会虚化、压暗，字幕看得清。选伙伴时，你的伙伴会跟着声音说话。';
 
   @override
-  String get speechBackdropHintChange => '再点一次「我的图片」可以换一张。选伙伴时，她会跟着声音说话。';
+  String get speechBackdropHintChange => '再点一次「我的图片」可以换一张。选伙伴时，你的伙伴会跟着声音说话。';
 
   @override
-  String get speechBackdropNoCompanion => '先在伙伴小屋里请她住进来，才能把她放进通话里。';
+  String get speechBackdropNoCompanion => '先在伙伴小屋里请你的伙伴住进来，才能放进通话里。';
 
   @override
   String get speechBackdropReplace => '换一张图';
@@ -34910,7 +34910,7 @@ class L10nZh extends L10n {
   String get workshopInstallDonePet => '装好了！去「宠物」页就能换上。';
 
   @override
-  String get workshopInstallDoneCompanion => '装好了！去「伙伴小屋」就能见到她。';
+  String get workshopInstallDoneCompanion => '装好了！去「伙伴小屋」就能见到你的伙伴。';
 
   @override
   String get workshopInstallDoneTheme => '装好了！去「外观」页就能换上。';
@@ -35026,7 +35026,7 @@ class L10nZh extends L10n {
   String get workshopErrorRuntimeMissing => '请先在「伙伴小屋」邀请一位角色，再安装其他伙伴。';
 
   @override
-  String get workshopErrorReadersBusy => '她正在使用中，先退出「伙伴小屋」或关闭悬浮窗再试。';
+  String get workshopErrorReadersBusy => '你的伙伴正在使用中，先退出「伙伴小屋」或关闭悬浮窗再试。';
 
   @override
   String get workshopErrorInstallRecord => '本机安装记录不匹配，未做更改。';

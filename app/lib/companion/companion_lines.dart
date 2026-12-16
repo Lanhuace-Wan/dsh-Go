@@ -101,8 +101,8 @@ Future<CompanionLines?> companionLinesWrite({
 }) async {
   final zh = language == 'zh';
   final system = zh
-      ? '你在为一个陪伴角色写她被触碰、或使用小屋里的东西时脱口而出的短句。'
-            '完全按下面的人设说话：语气、自称、口癖都要像她，不要套用别的角色的身份、外形或物品。'
+      ? '你在为一个陪伴角色写你的伙伴被触碰、或使用小屋里的东西时脱口而出的短句。'
+            '完全按下面的人设说话：语气、自称、口癖都要贴合这个角色，保持自然中性，不要套用别的角色的身份、外形或物品。'
             '每个场景写 3 句，每句不超过 16 个字。只输出一个 JSON 对象，键是场景名，值是字符串数组。'
       : 'You write the short things a companion character says when touched or when using the things in her room. '
             'Speak exactly as the persona below: her tone, how she refers to herself, her habits; never borrow another '

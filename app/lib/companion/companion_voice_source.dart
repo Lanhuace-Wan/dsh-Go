@@ -24,7 +24,7 @@ import '../speech/deepseek_speech.dart';
 enum CompanionVoiceSource { deepseek, system, preset, openai, custom }
 
 /// Her style, for services that take one, when the person hasn't written their own.
-const companionVoiceStyleDefault = '用自然、温柔、带一点俏皮的少女语气说，像在陪朋友聊天。';
+const companionVoiceStyleDefault = '用自然、平和、像朋友聊天一样的语气说。';
 
 /// A voice a preset offers: its id at the service, and what kind it is.
 typedef CompanionPresetVoice = ({String id, String? kind});

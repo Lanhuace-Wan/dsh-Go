@@ -1,6 +1,6 @@
 {
   "slimTitle": "精简模式",
-  "slimFooter": "开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。",
+  "slimFooter": "开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「伙伴一直在」会一起关掉。",
   "slimInterfaceValue": "{mode} · 精简",
   "@slimInterfaceValue": {
     "placeholders": {
@@ -11,7 +11,7 @@
   },
   "slimPets": "桌宠",
   "slimWhaleIsland": "鲸屿卡片",
-  "slimCompanionDetail": "陪你聊天、会记得你的她",
+  "slimCompanionDetail": "陪你聊天、会记得你的伙伴",
   "slimTavernDetail": "导入角色卡，开始一段故事",
   "slimPetsDetail": "聊天页里陪你干活的小宠物",
   "slimWhaleIslandDetail": "独一无二、只属于你的 3D 小岛",

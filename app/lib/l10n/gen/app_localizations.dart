@@ -13475,7 +13475,7 @@ abstract class L10n {
   /// No description provided for @companionLocalModelUnavailable.
   ///
   /// In zh, this message translates to:
-  /// **'本机引擎用不了她之前选的模型，去检查一下模型设置。'**
+  /// **'本机引擎用不了你的伙伴之前选的模型，去检查一下模型设置。'**
   String get companionLocalModelUnavailable;
 
   /// No description provided for @companionContinuedOnPhone.
@@ -13505,13 +13505,13 @@ abstract class L10n {
   /// No description provided for @companionEntrySubtitle.
   ///
   /// In zh, this message translates to:
-  /// **'和她待一会儿'**
+  /// **'和你的伙伴待一会儿'**
   String get companionEntrySubtitle;
 
   /// No description provided for @companionDefaultName.
   ///
   /// In zh, this message translates to:
-  /// **'她'**
+  /// **'你的伙伴'**
   String get companionDefaultName;
 
   /// No description provided for @companionInputHint.
@@ -13547,13 +13547,13 @@ abstract class L10n {
   /// No description provided for @companionAssistantChooseHint.
   ///
   /// In zh, this message translates to:
-  /// **'在系统设置里把「DSH Go 小屋伙伴」设为默认助理，就能用手势或按键随时叫她。'**
+  /// **'在系统设置里把「DSH Go 小屋伙伴」设为默认助理，就能用手势或按键随时叫出你的伙伴。'**
   String get companionAssistantChooseHint;
 
   /// No description provided for @companionAssistantSelected.
   ///
   /// In zh, this message translates to:
-  /// **'她已经是默认助理了，点这里可以换回别的。'**
+  /// **'你的伙伴已经是默认助理了，点这里可以换回别的。'**
   String get companionAssistantSelected;
 
   /// No description provided for @companionAssistantSettingsMissing.
@@ -13589,7 +13589,7 @@ abstract class L10n {
   /// No description provided for @companionAssistantCalendarHint.
   ///
   /// In zh, this message translates to:
-  /// **'允许她和手机工具查看可见日程，查询结果会发给当前模型。'**
+  /// **'允许你的伙伴和手机工具查看可见日程，查询结果会发给当前模型。'**
   String get companionAssistantCalendarHint;
 
   /// No description provided for @companionAssistantCalendarAllowed.
@@ -13607,7 +13607,7 @@ abstract class L10n {
   /// No description provided for @companionStop.
   ///
   /// In zh, this message translates to:
-  /// **'让她停下'**
+  /// **'让你的伙伴停下'**
   String get companionStop;
 
   /// No description provided for @companionSend.
@@ -13649,7 +13649,7 @@ abstract class L10n {
   /// No description provided for @companionContextUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机版本太旧，传不过去她的设定和记忆，只能发你说的话。升级主机或切轻量模式就好。'**
+  /// **'这台主机版本太旧，传不过去你的伙伴的设定和记忆，只能发你说的话。升级主机或切轻量模式就好。'**
   String get companionContextUnsupported;
 
   /// No description provided for @companionLogEmpty.
@@ -13697,7 +13697,7 @@ abstract class L10n {
   /// No description provided for @companionLogFilterScreen.
   ///
   /// In zh, this message translates to:
-  /// **'她看屏说的'**
+  /// **'你的伙伴看屏说的'**
   String get companionLogFilterScreen;
 
   /// No description provided for @companionLogSearch.
@@ -13739,7 +13739,7 @@ abstract class L10n {
   /// No description provided for @companionOrbFrameHint.
   ///
   /// In zh, this message translates to:
-  /// **'拖动挪她，双指缩放'**
+  /// **'拖动调整位置，双指缩放'**
   String get companionOrbFrameHint;
 
   /// No description provided for @companionOrbFrameReset.
@@ -13775,7 +13775,7 @@ abstract class L10n {
   /// No description provided for @companionMenuRestartConfirm.
   ///
   /// In zh, this message translates to:
-  /// **'她会忘掉这段新聊的，不过旧记录还留在主机上不会删。'**
+  /// **'你的伙伴会忘掉这段新聊的，不过旧记录还留在主机上不会删。'**
   String get companionMenuRestartConfirm;
 
   /// No description provided for @companionMenuRemovePack.
@@ -13799,13 +13799,13 @@ abstract class L10n {
   /// No description provided for @companionSetupTitle.
   ///
   /// In zh, this message translates to:
-  /// **'把她接回家'**
+  /// **'迎接你的伙伴'**
   String get companionSetupTitle;
 
   /// No description provided for @companionSetupBody.
   ///
   /// In zh, this message translates to:
-  /// **'角色素材不占安装包体积，选个素材包（zip）导入就能见她啦。'**
+  /// **'角色素材不占安装包体积，选个素材包（zip）导入就能见到你的伙伴。'**
   String get companionSetupBody;
 
   /// No description provided for @companionSetupImport.
@@ -13817,7 +13817,7 @@ abstract class L10n {
   /// No description provided for @companionFailedTitle.
   ///
   /// In zh, this message translates to:
-  /// **'她没能出来'**
+  /// **'你的伙伴没能出来'**
   String get companionFailedTitle;
 
   /// No description provided for @companionFailedBody.
@@ -13829,7 +13829,7 @@ abstract class L10n {
   /// No description provided for @companionFailedBodyPlain.
   ///
   /// In zh, this message translates to:
-  /// **'她刚才没加载出来。先重试，还不行再重新导入素材包。'**
+  /// **'你的伙伴刚才没加载出来。先重试，还不行再重新导入素材包。'**
   String get companionFailedBodyPlain;
 
   /// No description provided for @companionPackBroken.
@@ -13877,49 +13877,49 @@ abstract class L10n {
   /// No description provided for @companionGreetFirst.
   ///
   /// In zh, this message translates to:
-  /// **'你好呀，我是{name}。以后就住在这里了，请多指教。'**
+  /// **'你好，我是{name}。以后就在这里陪你，随时找我。'**
   String companionGreetFirst(String name);
 
   /// No description provided for @companionGreetMorning.
   ///
   /// In zh, this message translates to:
-  /// **'早呀，今天也要好好吃早饭。'**
+  /// **'早，今天打算先忙什么？'**
   String get companionGreetMorning;
 
   /// No description provided for @companionGreetNoon.
   ///
   /// In zh, this message translates to:
-  /// **'中午啦，吃过饭了吗？'**
+  /// **'中午了，记得按时吃饭。'**
   String get companionGreetNoon;
 
   /// No description provided for @companionGreetAfternoon.
   ///
   /// In zh, this message translates to:
-  /// **'下午好，我刚才在发呆。'**
+  /// **'下午好，状态怎么样？'**
   String get companionGreetAfternoon;
 
   /// No description provided for @companionGreetEvening.
   ///
   /// In zh, this message translates to:
-  /// **'晚上好，今天过得怎么样？'**
+  /// **'晚上好，今天过得还好吗？'**
   String get companionGreetEvening;
 
   /// No description provided for @companionGreetLate.
   ///
   /// In zh, this message translates to:
-  /// **'这么晚还没睡呀？'**
+  /// **'这么晚了还没休息？注意节奏。'**
   String get companionGreetLate;
 
   /// No description provided for @companionGreetLong.
   ///
   /// In zh, this message translates to:
-  /// **'好久不见，我还以为你把我忘啦。'**
+  /// **'好久不见，最近忙什么呢？'**
   String get companionGreetLong;
 
   /// No description provided for @companionGreetBack.
   ///
   /// In zh, this message translates to:
-  /// **'嗯？又回来啦。'**
+  /// **'回来了，有事直接说。'**
   String get companionGreetBack;
 
   /// No description provided for @companionGreetEasterEgg.
@@ -13967,139 +13967,139 @@ abstract class L10n {
   /// No description provided for @companionPat1.
   ///
   /// In zh, this message translates to:
-  /// **'嘿嘿……再摸一会儿也可以。'**
+  /// **'嗯，挺放松的。'**
   String get companionPat1;
 
   /// No description provided for @companionPat2.
   ///
   /// In zh, this message translates to:
-  /// **'唔，好舒服。'**
+  /// **'这一下很解压。'**
   String get companionPat2;
 
   /// No description provided for @companionPat3.
   ///
   /// In zh, this message translates to:
-  /// **'头发要被你弄乱啦。'**
+  /// **'别把发型揉乱了。'**
   String get companionPat3;
 
   /// No description provided for @companionTapHead1.
   ///
   /// In zh, this message translates to:
-  /// **'怎么啦？'**
+  /// **'怎么了？'**
   String get companionTapHead1;
 
   /// No description provided for @companionTapHead2.
   ///
   /// In zh, this message translates to:
-  /// **'嗯？'**
+  /// **'嗯，在听。'**
   String get companionTapHead2;
 
   /// No description provided for @companionTapFace1.
   ///
   /// In zh, this message translates to:
-  /// **'别戳脸啦。'**
+  /// **'别戳啦。'**
   String get companionTapFace1;
 
   /// No description provided for @companionTapFace2.
   ///
   /// In zh, this message translates to:
-  /// **'哇，手好凉。'**
+  /// **'有事直接说就行。'**
   String get companionTapFace2;
 
   /// No description provided for @companionTapFace3.
   ///
   /// In zh, this message translates to:
-  /// **'我脸上有东西吗？'**
+  /// **'我在呢，需要帮忙吗？'**
   String get companionTapFace3;
 
   /// No description provided for @companionTapBody1.
   ///
   /// In zh, this message translates to:
-  /// **'哎，吓我一跳。'**
+  /// **'怎么突然点我？'**
   String get companionTapBody1;
 
   /// No description provided for @companionTapBody2.
   ///
   /// In zh, this message translates to:
-  /// **'干嘛呀？'**
+  /// **'找我有事？'**
   String get companionTapBody2;
 
   /// No description provided for @companionTapBody3.
   ///
   /// In zh, this message translates to:
-  /// **'围裙刚洗过的！'**
+  /// **'随时待命。'**
   String get companionTapBody3;
 
   /// No description provided for @companionTapTail1.
   ///
   /// In zh, this message translates to:
-  /// **'尾巴不可以随便碰！'**
+  /// **'别乱碰这里。'**
   String get companionTapTail1;
 
   /// No description provided for @companionTapTail2.
   ///
   /// In zh, this message translates to:
-  /// **'呀，好痒。'**
+  /// **'有点痒。'**
   String get companionTapTail2;
 
   /// No description provided for @companionTapTail3.
   ///
   /// In zh, this message translates to:
-  /// **'这可是很重要的尾巴。'**
+  /// **'稍微注意点分寸。'**
   String get companionTapTail3;
 
   /// No description provided for @companionTapLegs1.
   ///
   /// In zh, this message translates to:
-  /// **'地上有什么吗？'**
+  /// **'下面有什么吗？'**
   String get companionTapLegs1;
 
   /// No description provided for @companionTapLegs2.
   ///
   /// In zh, this message translates to:
-  /// **'你在看哪里呀。'**
+  /// **'怎么突然看这边？'**
   String get companionTapLegs2;
 
   /// No description provided for @companionTease1.
   ///
   /// In zh, this message translates to:
-  /// **'别闹了，头都晕了。'**
+  /// **'别一直戳了。'**
   String get companionTease1;
 
   /// No description provided for @companionTease2.
   ///
   /// In zh, this message translates to:
-  /// **'再戳就不理你了！'**
+  /// **'再点我要罢工了。'**
   String get companionTease2;
 
   /// No description provided for @companionTease3.
   ///
   /// In zh, this message translates to:
-  /// **'你是不是很闲？'**
+  /// **'看来你现在挺有空？'**
   String get companionTease3;
 
   /// No description provided for @companionShake1.
   ///
   /// In zh, this message translates to:
-  /// **'哇啊，别摇啦！'**
+  /// **'别摇了，画面都在晃。'**
   String get companionShake1;
 
   /// No description provided for @companionShake2.
   ///
   /// In zh, this message translates to:
-  /// **'头好晕……水都晃起来了。'**
+  /// **'晃得有点晕了。'**
   String get companionShake2;
 
   /// No description provided for @companionShake3.
   ///
   /// In zh, this message translates to:
-  /// **'再摇我要吐泡泡了！'**
+  /// **'停一下，先稳一稳。'**
   String get companionShake3;
 
   /// No description provided for @companionShakeDizzy.
   ///
   /// In zh, this message translates to:
-  /// **'头好晕……世界在转。'**
+  /// **'有点晕，缓两秒。'**
   String get companionShakeDizzy;
 
   /// No description provided for @companionStatusIdle.
@@ -14147,13 +14147,13 @@ abstract class L10n {
   /// No description provided for @companionTouchHint.
   ///
   /// In zh, this message translates to:
-  /// **'摸摸她的头试试'**
+  /// **'点一点你的伙伴试试'**
   String get companionTouchHint;
 
   /// No description provided for @companionArriving.
   ///
   /// In zh, this message translates to:
-  /// **'她正在游过来…'**
+  /// **'你的伙伴正在过来…'**
   String get companionArriving;
 
   /// No description provided for @companionPrivacyLine.
@@ -14165,7 +14165,7 @@ abstract class L10n {
   /// No description provided for @companionMemoryTitle.
   ///
   /// In zh, this message translates to:
-  /// **'她记得的事'**
+  /// **'你的伙伴记得的事'**
   String get companionMemoryTitle;
 
   /// No description provided for @companionMemoryCard.
@@ -14189,7 +14189,7 @@ abstract class L10n {
   /// No description provided for @companionMemoryImpression.
   ///
   /// In zh, this message translates to:
-  /// **'她对你的印象'**
+  /// **'你的伙伴对你的印象'**
   String get companionMemoryImpression;
 
   /// No description provided for @companionMemorySearchTitle.
@@ -14273,7 +14273,7 @@ abstract class L10n {
   /// No description provided for @companionMemoryForgetTitle.
   ///
   /// In zh, this message translates to:
-  /// **'让她忘掉这件事？'**
+  /// **'让你的伙伴忘掉这件事？'**
   String get companionMemoryForgetTitle;
 
   /// No description provided for @companionMemoryEmpty.
@@ -14285,13 +14285,13 @@ abstract class L10n {
   /// No description provided for @companionMemoryEmptyHint.
   ///
   /// In zh, this message translates to:
-  /// **'聊过的事她会慢慢记住；想让她特别记牢的，直接写在这里就行。'**
+  /// **'聊过的事你的伙伴会慢慢记住；想让你的伙伴特别记牢的，直接写在这里就行。'**
   String get companionMemoryEmptyHint;
 
   /// No description provided for @companionMemoryUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机还不能保存她的记忆'**
+  /// **'这台主机还不能保存你的伙伴的记忆'**
   String get companionMemoryUnsupported;
 
   /// No description provided for @companionMemoryUnsupportedHint.
@@ -14351,55 +14351,55 @@ abstract class L10n {
   /// No description provided for @companionSnack1.
   ///
   /// In zh, this message translates to:
-  /// **'啊呜——好吃！'**
+  /// **'味道不错，谢了。'**
   String get companionSnack1;
 
   /// No description provided for @companionSnack2.
   ///
   /// In zh, this message translates to:
-  /// **'是海苔味的，谢谢你。'**
+  /// **'刚好补充点能量。'**
   String get companionSnack2;
 
   /// No description provided for @companionSnack3.
   ///
   /// In zh, this message translates to:
-  /// **'嗯……我还能再吃一块吗？'**
+  /// **'挺合口味的。'**
   String get companionSnack3;
 
   /// No description provided for @companionPlay1.
   ///
   /// In zh, this message translates to:
-  /// **'嘿，接住啦！'**
+  /// **'接住了。'**
   String get companionPlay1;
 
   /// No description provided for @companionPlay2.
   ///
   /// In zh, this message translates to:
-  /// **'泡泡软软的，好好玩。'**
+  /// **'活动一下挺轻松。'**
   String get companionPlay2;
 
   /// No description provided for @companionPlay3.
   ///
   /// In zh, this message translates to:
-  /// **'它又飘回去了。'**
+  /// **'再来一次。'**
   String get companionPlay3;
 
   /// No description provided for @companionRest1.
   ///
   /// In zh, this message translates to:
-  /// **'那我在这儿靠一会儿。'**
+  /// **'那我在这儿歇一会儿。'**
   String get companionRest1;
 
   /// No description provided for @companionRest2.
   ///
   /// In zh, this message translates to:
-  /// **'你说，我听着呢。'**
+  /// **'你说，我听着。'**
   String get companionRest2;
 
   /// No description provided for @companionTouchHintHome.
   ///
   /// In zh, this message translates to:
-  /// **'点点贝壳、泡泡和软垫，点心还能拖到她嘴边'**
+  /// **'可以点击小屋里的物品和你的伙伴互动'**
   String get companionTouchHintHome;
 
   /// No description provided for @companionMenuMode.
@@ -14435,7 +14435,7 @@ abstract class L10n {
   /// No description provided for @companionModelTitle.
   ///
   /// In zh, this message translates to:
-  /// **'她的模型'**
+  /// **'伙伴的模型'**
   String get companionModelTitle;
 
   /// No description provided for @companionModelFullHint.
@@ -14513,13 +14513,13 @@ abstract class L10n {
   /// No description provided for @companionMenuRestartLightConfirm.
   ///
   /// In zh, this message translates to:
-  /// **'开始一段新对话。她记得的事和旧聊天记录都会保留。'**
+  /// **'开始一段新对话。你的伙伴记得的事和旧聊天记录都会保留。'**
   String get companionMenuRestartLightConfirm;
 
   /// No description provided for @companionInviteRest.
   ///
   /// In zh, this message translates to:
-  /// **'要不要陪我在软垫上歇一会儿？'**
+  /// **'要不要一起歇一会儿？'**
   String get companionInviteRest;
 
   /// No description provided for @companionInviteAccept.
@@ -14549,13 +14549,13 @@ abstract class L10n {
   /// No description provided for @companionMenuPace.
   ///
   /// In zh, this message translates to:
-  /// **'她多主动'**
+  /// **'主动程度'**
   String get companionMenuPace;
 
   /// No description provided for @companionPaceHint.
   ///
   /// In zh, this message translates to:
-  /// **'她只在你安静陪着时偶尔开口（邀你歇歇或聊别的对话）。深夜不打扰，每次进门最多邀一次。'**
+  /// **'你的伙伴只在你安静停留时偶尔开口（邀你歇歇或聊别的对话）。深夜不打扰，每次进入最多邀一次。'**
   String get companionPaceHint;
 
   /// No description provided for @companionPaceQuiet.
@@ -14567,7 +14567,7 @@ abstract class L10n {
   /// No description provided for @companionPaceQuietHint.
   ///
   /// In zh, this message translates to:
-  /// **'不主动开口，你找她时才说话'**
+  /// **'不主动开口，你找你的伙伴时才说话'**
   String get companionPaceQuietHint;
 
   /// No description provided for @companionPaceRare.
@@ -14609,13 +14609,13 @@ abstract class L10n {
   /// No description provided for @companionSetupBundled.
   ///
   /// In zh, this message translates to:
-  /// **'接她回家'**
+  /// **'迎接你的伙伴'**
   String get companionSetupBundled;
 
   /// No description provided for @companionSetupBodyBundled.
   ///
   /// In zh, this message translates to:
-  /// **'她已经打包在 App 里了，点一下就到，素材只解压到本机。也支持导入其他素材包或 Live2D 模型 zip。'**
+  /// **'你的伙伴已经打包在 App 里了，点一下就到，素材只解压到本机。也支持导入其他素材包或 Live2D 模型 zip。'**
   String get companionSetupBodyBundled;
 
   /// No description provided for @companionSetupImportOther.
@@ -14627,25 +14627,25 @@ abstract class L10n {
   /// No description provided for @companionMenuRemoveConfirmBundled.
   ///
   /// In zh, this message translates to:
-  /// **'只删本机解压的角色素材，聊天记录都在。随时可以再把她接回来。'**
+  /// **'只删本机解压的角色素材，聊天记录都在。随时可以再把你的伙伴接回来。'**
   String get companionMenuRemoveConfirmBundled;
 
   /// No description provided for @companionHug1.
   ///
   /// In zh, this message translates to:
-  /// **'唔……抱抱。'**
+  /// **'辛苦了，歇会儿吧。'**
   String get companionHug1;
 
   /// No description provided for @companionHug2.
   ///
   /// In zh, this message translates to:
-  /// **'被你这样抱着，好安心。'**
+  /// **'我在呢，随时可以聊聊。'**
   String get companionHug2;
 
   /// No description provided for @companionHug3.
   ///
   /// In zh, this message translates to:
-  /// **'再抱一会儿，就一会儿。'**
+  /// **'稍微缓口气。'**
   String get companionHug3;
 
   /// No description provided for @companionBondTitle.
@@ -14723,13 +14723,13 @@ abstract class L10n {
   /// No description provided for @companionPatClose.
   ///
   /// In zh, this message translates to:
-  /// **'最喜欢被你摸头了。'**
+  /// **'谢啦，感觉状态不错。'**
   String get companionPatClose;
 
   /// No description provided for @companionHugClose.
   ///
   /// In zh, this message translates to:
-  /// **'抱紧一点也没关系哦。'**
+  /// **'放心，我一直都在。'**
   String get companionHugClose;
 
   /// No description provided for @companionTaskDoneUntitled.
@@ -14753,31 +14753,31 @@ abstract class L10n {
   /// No description provided for @companionMenuSignals.
   ///
   /// In zh, this message translates to:
-  /// **'她会提起什么'**
+  /// **'会提起什么'**
   String get companionMenuSignals;
 
   /// No description provided for @companionAlwaysOn.
   ///
   /// In zh, this message translates to:
-  /// **'她一直在'**
+  /// **'伙伴一直在'**
   String get companionAlwaysOn;
 
   /// No description provided for @companionAlwaysOnHint.
   ///
   /// In zh, this message translates to:
-  /// **'离开小屋她也在通知栏陪着你，可以直接回她一句。'**
+  /// **'离开小屋后你的伙伴也在通知栏陪着你，可以直接回一句。'**
   String get companionAlwaysOnHint;
 
   /// No description provided for @companionAlwaysOnRunning.
   ///
   /// In zh, this message translates to:
-  /// **'她在通知栏里陪着你'**
+  /// **'你的伙伴在通知栏里陪着你'**
   String get companionAlwaysOnRunning;
 
   /// No description provided for @companionAlwaysOnNoNotify.
   ///
   /// In zh, this message translates to:
-  /// **'通知被关了，打开后才能在通知栏里回她'**
+  /// **'通知被关了，打开后才能在通知栏里回复你的伙伴'**
   String get companionAlwaysOnNoNotify;
 
   /// No description provided for @companionAlwaysOnFailed.
@@ -14789,7 +14789,7 @@ abstract class L10n {
   /// No description provided for @companionSignalsHint.
   ///
   /// In zh, this message translates to:
-  /// **'这些悄悄话只在小屋里说，不发给模型。频率跟「她多主动」共用配额，深夜不说话，选「安静」则闭麦。'**
+  /// **'这些提示只在小屋里说，不发给模型。频率跟「主动程度」共用配额，深夜不说话，选「安静」则闭麦。'**
   String get companionSignalsHint;
 
   /// No description provided for @companionSignalState.
@@ -14801,7 +14801,7 @@ abstract class L10n {
   /// No description provided for @companionSignalStateHint.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机上别的对话跑完或出错时，她心里有数'**
+  /// **'这台主机上别的对话跑完或出错时，你的伙伴心里有数'**
   String get companionSignalStateHint;
 
   /// No description provided for @companionSignalSpeech.
@@ -14825,7 +14825,7 @@ abstract class L10n {
   /// No description provided for @companionSignalVoiceHint.
   ///
   /// In zh, this message translates to:
-  /// **'她的声音开着时，把这句读出来'**
+  /// **'伙伴的声音开着时，把这句读出来'**
   String get companionSignalVoiceHint;
 
   /// No description provided for @companionSignalNight.
@@ -14837,7 +14837,7 @@ abstract class L10n {
   /// No description provided for @companionSignalNightHint.
   ///
   /// In zh, this message translates to:
-  /// **'深夜在小屋里待了一阵，她轻轻提醒一次'**
+  /// **'深夜在小屋里待了一阵，你的伙伴提醒你休息一次'**
   String get companionSignalNightHint;
 
   /// No description provided for @companionSignalLateUse.
@@ -14855,13 +14855,13 @@ abstract class L10n {
   /// No description provided for @companionRecallHint.
   ///
   /// In zh, this message translates to:
-  /// **'打开时换一段新对话；改动她记得的事会自动关掉'**
+  /// **'打开时换一段新对话；改动你的伙伴记得的事会自动关掉'**
   String get companionRecallHint;
 
   /// No description provided for @companionRecallConfirm.
   ///
   /// In zh, this message translates to:
-  /// **'开启后，完整模式每次回复都会带上她确认的记忆（最多 12 条），并开启一段新对话（旧对话保留在列表里）。改动记忆后会自动关闭，届时可重开。'**
+  /// **'开启后，完整模式每次回复都会带上你的伙伴确认的记忆（最多 12 条），并开启一段新对话（旧对话保留在列表里）。改动记忆后会自动关闭，届时可重开。'**
   String get companionRecallConfirm;
 
   /// No description provided for @companionRecallTurnOn.
@@ -14915,13 +14915,13 @@ abstract class L10n {
   /// No description provided for @companionMenuVoice.
   ///
   /// In zh, this message translates to:
-  /// **'她的声音'**
+  /// **'伙伴的声音'**
   String get companionMenuVoice;
 
   /// No description provided for @companionMenuVoiceHint.
   ///
   /// In zh, this message translates to:
-  /// **'用手机自带的语音读出她说的话'**
+  /// **'用手机自带的语音读出你的伙伴说的话'**
   String get companionMenuVoiceHint;
 
   /// No description provided for @companionVoiceHello.
@@ -14945,13 +14945,13 @@ abstract class L10n {
   /// No description provided for @companionVoiceOn.
   ///
   /// In zh, this message translates to:
-  /// **'让她出声'**
+  /// **'让你的伙伴出声'**
   String get companionVoiceOn;
 
   /// No description provided for @companionVoiceOffHint.
   ///
   /// In zh, this message translates to:
-  /// **'打开时她会先用选好的声音打个招呼。'**
+  /// **'打开时你的伙伴会先用选好的声音打个招呼。'**
   String get companionVoiceOffHint;
 
   /// No description provided for @companionVoiceOff.
@@ -15089,7 +15089,7 @@ abstract class L10n {
   /// No description provided for @companionVoiceBodyHelper.
   ///
   /// In zh, this message translates to:
-  /// **'{text} 会换成她要说的话'**
+  /// **'{text} 会换成你的伙伴要说的话'**
   String get companionVoiceBodyHelper;
 
   /// No description provided for @companionVoiceField.
@@ -15107,7 +15107,7 @@ abstract class L10n {
   /// No description provided for @companionVoicePrivacy.
   ///
   /// In zh, this message translates to:
-  /// **'她要说的话会发给你填的这个服务。'**
+  /// **'你的伙伴要说的话会发给你填的这个服务。'**
   String get companionVoicePrivacy;
 
   /// No description provided for @companionVoicePreview.
@@ -15149,7 +15149,7 @@ abstract class L10n {
   /// No description provided for @companionGreetFirstNameless.
   ///
   /// In zh, this message translates to:
-  /// **'你好呀，以后我就住在这里了，请多指教。'**
+  /// **'你好，以后我就在这里陪你，随时找我。'**
   String get companionGreetFirstNameless;
 
   /// No description provided for @companionRenamed.
@@ -15197,7 +15197,7 @@ abstract class L10n {
   /// No description provided for @companionVoiceStyleHelper.
   ///
   /// In zh, this message translates to:
-  /// **'描述她说话的语气，服务会照着读；留空用默认的温柔少女音'**
+  /// **'描述你的伙伴说话的语气，服务会照着读；留空用默认自然语音'**
   String get companionVoiceStyleHelper;
 
   /// No description provided for @companionVoiceFemale.
@@ -15239,7 +15239,7 @@ abstract class L10n {
   /// No description provided for @companionCloneHelper.
   ///
   /// In zh, this message translates to:
-  /// **'选 5–30 秒单人干声（mp3/wav，≤7 MB），仅限本人或已获授权的声音。她每次开口都会把这段样本发给小米。'**
+  /// **'选 5–30 秒单人干声（mp3/wav，≤7 MB），仅限本人或已获授权的声音。你的伙伴每次开口都会把这段样本发给小米。'**
   String get companionCloneHelper;
 
   /// No description provided for @companionCloneNone.
@@ -15293,7 +15293,7 @@ abstract class L10n {
   /// No description provided for @companionMenuPersona.
   ///
   /// In zh, this message translates to:
-  /// **'她的设定'**
+  /// **'伙伴的设定'**
   String get companionMenuPersona;
 
   /// No description provided for @companionPersonaName.
@@ -15311,7 +15311,7 @@ abstract class L10n {
   /// No description provided for @companionPersonaCallMe.
   ///
   /// In zh, this message translates to:
-  /// **'她怎么叫你'**
+  /// **'怎么称呼你'**
   String get companionPersonaCallMe;
 
   /// No description provided for @companionPersonaCallMeHint.
@@ -15335,7 +15335,7 @@ abstract class L10n {
   /// No description provided for @companionPersonaTextLabel.
   ///
   /// In zh, this message translates to:
-  /// **'她是谁、怎么说话'**
+  /// **'角色身份与说话风格'**
   String get companionPersonaTextLabel;
 
   /// No description provided for @companionPersonaTextHelper.
@@ -15353,7 +15353,7 @@ abstract class L10n {
   /// No description provided for @companionPersonaFooter.
   ///
   /// In zh, this message translates to:
-  /// **'轻量模式下一句生效；完整模式会在你下次发消息时告诉她。'**
+  /// **'轻量模式下一句生效；完整模式会在你下次发消息时告诉你的伙伴。'**
   String get companionPersonaFooter;
 
   /// No description provided for @companionMenuMoves.
@@ -15371,7 +15371,7 @@ abstract class L10n {
   /// No description provided for @companionMovesNone.
   ///
   /// In zh, this message translates to:
-  /// **'这个模型没有自带的表情和动作，她用的是内置的那些。'**
+  /// **'这个模型没有自带的表情和动作，你的伙伴用的是内置的那些。'**
   String get companionMovesNone;
 
   /// No description provided for @companionMovesRename.
@@ -15407,7 +15407,7 @@ abstract class L10n {
   /// No description provided for @companionAdaptHint.
   ///
   /// In zh, this message translates to:
-  /// **'用你的模型（按次计费）帮她认清转头、眨眼、表情和触摸区。\n\n仅发送模型名、参数/动作/部件名、你的备注和当前适配表，绝不传模型文件和贴图。'**
+  /// **'用你的模型（按次计费）帮你的伙伴认清转头、眨眼、表情和触摸区。\n\n仅发送模型名、参数/动作/部件名、你的备注和当前适配表，绝不传模型文件和贴图。'**
   String get companionAdaptHint;
 
   /// No description provided for @companionAdaptOffer.
@@ -15809,7 +15809,7 @@ abstract class L10n {
   /// No description provided for @companionMemoryHostUnsupported.
   ///
   /// In zh, this message translates to:
-  /// **'这台主机版本有点旧，暂时存不下她的记忆，升级主机就好。'**
+  /// **'这台主机版本有点旧，暂时存不下你的伙伴的记忆，升级主机就好。'**
   String get companionMemoryHostUnsupported;
 
   /// No description provided for @companionMemoryPostponedDone.
@@ -17721,19 +17721,19 @@ abstract class L10n {
   /// No description provided for @companionScreenHint.
   ///
   /// In zh, this message translates to:
-  /// **'她跟着你看屏幕，看到有意思的就搭句话。截图和屏幕原文不保存。'**
+  /// **'你的伙伴跟着你看屏幕，看到有意思的就搭句话。截图和屏幕原文不保存。'**
   String get companionScreenHint;
 
   /// No description provided for @companionScreenSwitch.
   ///
   /// In zh, this message translates to:
-  /// **'让她陪你看'**
+  /// **'让你的伙伴陪你看'**
   String get companionScreenSwitch;
 
   /// No description provided for @companionScreenNeedsAccess.
   ///
   /// In zh, this message translates to:
-  /// **'要先打开手机操控的无障碍，或者允许她录屏'**
+  /// **'要先打开手机操控的无障碍，或者允许你的伙伴录屏'**
   String get companionScreenNeedsAccess;
 
   /// No description provided for @companionScreenAllowProjection.
@@ -17757,7 +17757,7 @@ abstract class L10n {
   /// No description provided for @companionScreenMuted.
   ///
   /// In zh, this message translates to:
-  /// **'她先安静到 {time}'**
+  /// **'你的伙伴先安静到 {time}'**
   String companionScreenMuted(String time);
 
   /// No description provided for @companionScreenUnmute.
@@ -17787,7 +17787,7 @@ abstract class L10n {
   /// No description provided for @companionScreenStatusAway.
   ///
   /// In zh, this message translates to:
-  /// **'要先打开「她一直在」'**
+  /// **'要先打开「伙伴一直在」'**
   String get companionScreenStatusAway;
 
   /// No description provided for @companionScreenVision.
@@ -17799,7 +17799,7 @@ abstract class L10n {
   /// No description provided for @companionScreenVisionHint.
   ///
   /// In zh, this message translates to:
-  /// **'不只读文字，也把画面连同最近几句聊天发给能看图的模型，好让她接得上话。发出前先在本机做隐私检查，图片不保存。'**
+  /// **'不只读文字，也把画面连同最近几句聊天发给能看图的模型，好让你的伙伴接得上话。发出前先在本机做隐私检查，图片不保存。'**
   String get companionScreenVisionHint;
 
   /// No description provided for @companionScreenVisionTextOnly.
@@ -17823,7 +17823,7 @@ abstract class L10n {
   /// No description provided for @companionScreenMemoryHint.
   ///
   /// In zh, this message translates to:
-  /// **'一起看到的事、她说的话和你的回应，会记成你们的共同回忆和她的日记'**
+  /// **'一起看到的事、你的伙伴说的话和你的回应，会记成共同回忆和日记'**
   String get companionScreenMemoryHint;
 
   /// No description provided for @companionScreenMemoryNotSaved.
@@ -17931,7 +17931,7 @@ abstract class L10n {
   /// No description provided for @companionScreenUsageAccess.
   ///
   /// In zh, this message translates to:
-  /// **'让她知道你在用哪个 App'**
+  /// **'让你的伙伴知道你在用哪个 App'**
   String get companionScreenUsageAccess;
 
   /// No description provided for @companionScreenUsageAccessHint.
@@ -17955,13 +17955,13 @@ abstract class L10n {
   /// No description provided for @companionNotices.
   ///
   /// In zh, this message translates to:
-  /// **'她会留意你的通知'**
+  /// **'留意你的通知'**
   String get companionNotices;
 
   /// No description provided for @companionNoticesHint.
   ///
   /// In zh, this message translates to:
-  /// **'你选的 App 来了通知，她看一眼，值得说的才开口'**
+  /// **'你选的 App 来了通知，你的伙伴看一眼，值得说的才开口'**
   String get companionNoticesHint;
 
   /// No description provided for @companionNoticesNeedsAccess.
@@ -17979,7 +17979,7 @@ abstract class L10n {
   /// No description provided for @companionNoticesApps.
   ///
   /// In zh, this message translates to:
-  /// **'她看哪些 App'**
+  /// **'查看哪些 App'**
   String get companionNoticesApps;
 
   /// No description provided for @companionNoticesAppsEmpty.
@@ -18003,13 +18003,13 @@ abstract class L10n {
   /// No description provided for @companionNoticesToday.
   ///
   /// In zh, this message translates to:
-  /// **'今天收到 {received} 条 · 她说了 {said} 次'**
+  /// **'今天收到 {received} 条 · 你的伙伴说了 {said} 次'**
   String companionNoticesToday(int received, int said);
 
   /// No description provided for @companionNoticesFooter.
   ///
   /// In zh, this message translates to:
-  /// **'只把你选的 App 通知发给她用的模型（目前为 DeepSeek）。原文不存，只留她记下的近况（记忆页可删），本机仅存条数、用量和去重标记。锁屏时不看。'**
+  /// **'只把你选的 App 通知发给你的伙伴用的模型（目前为 DeepSeek）。原文不存，只留记下的近况（记忆页可删），本机仅存条数、用量和去重标记。锁屏时不看。'**
   String get companionNoticesFooter;
 
   /// No description provided for @companionNoticesFailed.
@@ -18027,7 +18027,7 @@ abstract class L10n {
   /// No description provided for @companionNoticeLevelOffHint.
   ///
   /// In zh, this message translates to:
-  /// **'这个 App 的通知她不读'**
+  /// **'这个 App 的通知你的伙伴不读'**
   String get companionNoticeLevelOffHint;
 
   /// No description provided for @companionNoticeLevelGlance.
@@ -18051,7 +18051,7 @@ abstract class L10n {
   /// No description provided for @companionNoticeLevelRememberHint.
   ///
   /// In zh, this message translates to:
-  /// **'值得记的近况，她会记下来'**
+  /// **'值得记的近况，你的伙伴会记下来'**
   String get companionNoticeLevelRememberHint;
 
   /// No description provided for @companionMemoryAll.
@@ -18075,13 +18075,13 @@ abstract class L10n {
   /// No description provided for @companionMemoryNoticesClearTitle.
   ///
   /// In zh, this message translates to:
-  /// **'让她忘掉通知里看到的事？'**
+  /// **'让你的伙伴忘掉通知里看到的事？'**
   String get companionMemoryNoticesClearTitle;
 
   /// No description provided for @companionMemoryNoticesClearBody.
   ///
   /// In zh, this message translates to:
-  /// **'她从通知里记下的近况都会删掉，同样的事以后也不再记。'**
+  /// **'你的伙伴从通知里记下的近况都会删掉，同样的事以后也不再记。'**
   String get companionMemoryNoticesClearBody;
 
   /// No description provided for @companionPanelCompany.
@@ -18093,7 +18093,7 @@ abstract class L10n {
   /// No description provided for @companionPanelHer.
   ///
   /// In zh, this message translates to:
-  /// **'她'**
+  /// **'你的伙伴'**
   String get companionPanelHer;
 
   /// No description provided for @companionPanelTalk.
@@ -18111,7 +18111,7 @@ abstract class L10n {
   /// No description provided for @companionDrawerHere.
   ///
   /// In zh, this message translates to:
-  /// **'她一直在'**
+  /// **'伙伴一直在'**
   String get companionDrawerHere;
 
   /// No description provided for @companionDrawerRoom.
@@ -18141,7 +18141,7 @@ abstract class L10n {
   /// No description provided for @companionTabHer.
   ///
   /// In zh, this message translates to:
-  /// **'她'**
+  /// **'伙伴'**
   String get companionTabHer;
 
   /// No description provided for @companionDrawerReminderToday.
@@ -18231,7 +18231,7 @@ abstract class L10n {
   /// No description provided for @companionRosterBring.
   ///
   /// In zh, this message translates to:
-  /// **'请她进小屋'**
+  /// **'请你的伙伴进小屋'**
   String get companionRosterBring;
 
   /// No description provided for @companionRosterRemove.
@@ -18243,13 +18243,13 @@ abstract class L10n {
   /// No description provided for @companionRosterRemoveConfirm.
   ///
   /// In zh, this message translates to:
-  /// **'把「{name}」从这台手机上移除？她的文件会删掉，记忆和提醒还在。'**
+  /// **'把「{name}」从这台手机上移除？对应的角色文件会删掉，记忆和提醒还在。'**
   String companionRosterRemoveConfirm(String name);
 
   /// No description provided for @companionMemoryPaused.
   ///
   /// In zh, this message translates to:
-  /// **'她现在没法自己记下新的事'**
+  /// **'你的伙伴现在没法自己记下新的事'**
   String get companionMemoryPaused;
 
   /// No description provided for @companionMemoryPausedKey.
@@ -18261,7 +18261,7 @@ abstract class L10n {
   /// No description provided for @companionMemoryPausedModel.
   ///
   /// In zh, this message translates to:
-  /// **'她的会话还没选好模型'**
+  /// **'你的伙伴的会话还没选好模型'**
   String get companionMemoryPausedModel;
 
   /// No description provided for @companionMemoryPausedTools.
@@ -18273,19 +18273,19 @@ abstract class L10n {
   /// No description provided for @companionMemoryPausedHost.
   ///
   /// In zh, this message translates to:
-  /// **'连不上主机；连上以后，下次聊天时她会接着记'**
+  /// **'连不上主机；连上以后，下次聊天时你的伙伴会接着记'**
   String get companionMemoryPausedHost;
 
   /// No description provided for @companionFloatSetup.
   ///
   /// In zh, this message translates to:
-  /// **'去小屋把她安顿好'**
+  /// **'去小屋把你的伙伴安顿好'**
   String get companionFloatSetup;
 
   /// No description provided for @companionFloatNotReady.
   ///
   /// In zh, this message translates to:
-  /// **'她还没准备好，去小屋看看'**
+  /// **'你的伙伴还没准备好，去小屋看看'**
   String get companionFloatNotReady;
 
   /// No description provided for @companionFloatCheckTurn.
@@ -18501,7 +18501,7 @@ abstract class L10n {
   /// No description provided for @companionBindSessionConfirmBody.
   ///
   /// In zh, this message translates to:
-  /// **'小屋会切到「{title}」继续聊，当前对话会归档保留在主机上。若你曾让她忘过某些事，旧对话里原本说过的内容仍会留着。'**
+  /// **'小屋会切到「{title}」继续聊，当前对话会归档保留在主机上。若你曾让你的伙伴忘过某些事，旧对话里原本说过的内容仍会留着。'**
   String companionBindSessionConfirmBody(String title);
 
   /// No description provided for @companionBindSessionConfirmAction.
@@ -25539,7 +25539,7 @@ abstract class L10n {
   /// No description provided for @easterEggBadgeCabinHint.
   ///
   /// In zh, this message translates to:
-  /// **'线索：去「伙伴小屋」请一位伙伴住进来，听听她怎么说'**
+  /// **'线索：去「伙伴小屋」请一位伙伴住进来，听听你的伙伴怎么说'**
   String get easterEggBadgeCabinHint;
 
   /// No description provided for @easterEggBadgeVoyagerTitle.
@@ -25737,7 +25737,7 @@ abstract class L10n {
   /// No description provided for @stargazerForgedBody.
   ///
   /// In zh, this message translates to:
-  /// **'这枚星章已常驻在关于页与深海藏品匣中；下次去伙伴小屋看看，她也有一句悄悄话想对你说。'**
+  /// **'这枚星章已常驻在关于页与深海藏品匣中；下次去伙伴小屋看看，你的伙伴也有一句话想对你说。'**
   String get stargazerForgedBody;
 
   /// No description provided for @stargazerEngravedAccount.
@@ -43845,7 +43845,7 @@ abstract class L10n {
   /// No description provided for @searchKwPetOverlayShows.
   ///
   /// In zh, this message translates to:
-  /// **'悬浮伙伴,小屋里的她,像素宠物,Live2D'**
+  /// **'悬浮伙伴,小屋里的伙伴,像素宠物,Live2D'**
   String get searchKwPetOverlayShows;
 
   /// No description provided for @searchKwPetOverlayFraming.
@@ -46635,7 +46635,7 @@ abstract class L10n {
   /// No description provided for @slimFooter.
   ///
   /// In zh, this message translates to:
-  /// **'开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「她一直在」会一起关掉。'**
+  /// **'开着的才会出现；关掉的会从侧栏、设置和小技巧里收起。数据都留着，再打开就回来。收起伙伴小屋时，「伙伴一直在」会一起关掉。'**
   String get slimFooter;
 
   /// No description provided for @slimInterfaceValue.
@@ -46659,7 +46659,7 @@ abstract class L10n {
   /// No description provided for @slimCompanionDetail.
   ///
   /// In zh, this message translates to:
-  /// **'陪你聊天、会记得你的她'**
+  /// **'陪你聊天、会记得你的伙伴'**
   String get slimCompanionDetail;
 
   /// No description provided for @slimTavernDetail.
@@ -48123,7 +48123,7 @@ abstract class L10n {
   /// No description provided for @speechCallPauseHint.
   ///
   /// In zh, this message translates to:
-  /// **'说话爱停顿、常被她抢话，就选「耐心」；嫌她接得慢，选「快」。'**
+  /// **'说话爱停顿、常被你的伙伴抢话，就选「耐心」；嫌接得慢，选「快」。'**
   String get speechCallPauseHint;
 
   /// No description provided for @speechCallSpeechSection.
@@ -48135,7 +48135,7 @@ abstract class L10n {
   /// No description provided for @speechCallVoice.
   ///
   /// In zh, this message translates to:
-  /// **'她的声音'**
+  /// **'伙伴的声音'**
   String get speechCallVoice;
 
   /// No description provided for @speechCallSpeechHint.
@@ -48171,19 +48171,19 @@ abstract class L10n {
   /// No description provided for @speechBackdropHint.
   ///
   /// In zh, this message translates to:
-  /// **'图片会虚化、压暗，字幕看得清。选伙伴时，她会跟着声音说话。'**
+  /// **'图片会虚化、压暗，字幕看得清。选伙伴时，你的伙伴会跟着声音说话。'**
   String get speechBackdropHint;
 
   /// No description provided for @speechBackdropHintChange.
   ///
   /// In zh, this message translates to:
-  /// **'再点一次「我的图片」可以换一张。选伙伴时，她会跟着声音说话。'**
+  /// **'再点一次「我的图片」可以换一张。选伙伴时，你的伙伴会跟着声音说话。'**
   String get speechBackdropHintChange;
 
   /// No description provided for @speechBackdropNoCompanion.
   ///
   /// In zh, this message translates to:
-  /// **'先在伙伴小屋里请她住进来，才能把她放进通话里。'**
+  /// **'先在伙伴小屋里请你的伙伴住进来，才能放进通话里。'**
   String get speechBackdropNoCompanion;
 
   /// No description provided for @speechBackdropReplace.
@@ -63581,7 +63581,7 @@ abstract class L10n {
   /// No description provided for @workshopInstallDoneCompanion.
   ///
   /// In zh, this message translates to:
-  /// **'装好了！去「伙伴小屋」就能见到她。'**
+  /// **'装好了！去「伙伴小屋」就能见到你的伙伴。'**
   String get workshopInstallDoneCompanion;
 
   /// No description provided for @workshopInstallDoneTheme.
@@ -63809,7 +63809,7 @@ abstract class L10n {
   /// No description provided for @workshopErrorReadersBusy.
   ///
   /// In zh, this message translates to:
-  /// **'她正在使用中，先退出「伙伴小屋」或关闭悬浮窗再试。'**
+  /// **'你的伙伴正在使用中，先退出「伙伴小屋」或关闭悬浮窗再试。'**
   String get workshopErrorReadersBusy;
 
   /// No description provided for @workshopErrorInstallRecord.
