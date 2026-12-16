@@ -3,8 +3,8 @@
      这些用于还没发过的时候，以及小组件列表里。 -->
 <resources>
     <string name="companion_widget_label">伙伴小屋</string>
-    <string name="companion_widget_description">她在你的桌面上，点一下去看她</string>
-    <string name="companion_widget_name">鲸鱼娘</string>
+    <string name="companion_widget_description">你的伙伴在你的桌面上，点一下即可查看</string>
+    <string name="companion_widget_name">你的伙伴</string>
     <string name="companion_widget_waiting">在小屋里等你</string>
     <string name="companion_widget_asleep">睡着了</string>
 </resources>

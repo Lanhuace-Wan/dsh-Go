@@ -277,6 +277,59 @@ def patch_dart_prompts() -> int:
     return changed
 
 
+ANDROID_RES_ZH = APP / "android" / "app" / "src" / "main" / "res" / "values-zh"
+
+ANDROID_XML_OVERRIDES: dict[str, dict[str, str]] = {
+    "companion_assistant_strings.xml": {
+        "companion_always_here": "伙伴一直在",
+        "companion_is_here": "你的伙伴在呢",
+    },
+    "companion_widget_strings.xml": {
+        "companion_widget_description": "你的伙伴在你的桌面上，点一下即可查看",
+        "companion_widget_name": "你的伙伴",
+    },
+    "i18n_strings.xml": {
+        "pet_companion_talk": "和你的伙伴聊两句",
+        "pet_companion_hint": "和你的伙伴说点什么",
+        "pet_companion_typing": "你的伙伴正在输入",
+        "pet_companion_room": "去伙伴小屋",
+        "pet_companion_unwatched": "你的伙伴不看屏幕了，想再开启，长按选择「再陪我看屏幕」",
+        "pet_companion_hidden": "一小时后你的伙伴再出来",
+    },
+}
+
+ANDROID_STRING_RE = re.compile(r'(<string\s+name="([^"]+)"[^>]*>)(.*?)(</string>)', re.DOTALL)
+
+
+def patch_android_xml() -> int:
+    changed = 0
+    for fname, overrides in ANDROID_XML_OVERRIDES.items():
+        path = ANDROID_RES_ZH / fname
+        if not path.exists():
+            continue
+        src = path.read_text(encoding="utf-8")
+
+        def repl(m: re.Match[str]) -> str:
+            nonlocal changed
+            open_tag, name, val, close_tag = m.groups()
+            if name in overrides:
+                if val != overrides[name]:
+                    changed += 1
+                    return f"{open_tag}{overrides[name]}{close_tag}"
+                return m.group(0)
+            if "她" in val:
+                new_val = val.replace("她", "你的伙伴")
+                if new_val != val:
+                    changed += 1
+                    return f"{open_tag}{new_val}{close_tag}"
+            return m.group(0)
+
+        dst = ANDROID_STRING_RE.sub(repl, src)
+        if dst != src:
+            path.write_text(dst, encoding="utf-8")
+    return changed
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--no-gen", action="store_true", help="Pass --no-gen to app/tool/l10n_merge.py")
@@ -291,6 +344,9 @@ def main() -> int:
 
     dart_changed = patch_dart_prompts()
     print(f"dart prompts: {dart_changed} replacements applied")
+
+    xml_changed = patch_android_xml()
+    print(f"android xml: {xml_changed} replacements applied")
 
     # On Windows, folders cloned from git can carry the READONLY attribute bit,
     # which causes `flutter gen-l10n` to refuse writing to lib/l10n.
