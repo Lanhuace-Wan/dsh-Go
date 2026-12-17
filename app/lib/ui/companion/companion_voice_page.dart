@@ -110,9 +110,16 @@ class _CompanionVoicePageState extends ConsumerState<CompanionVoicePage> {
     _presetStyle,
   ];
 
+  int _previewSerial = 0;
+  int? _ownedPreviewToken;
+
   @override
   void dispose() {
     _saveTimer?.cancel();
+    if (_ownedPreviewToken case final token?) {
+      _ownedPreviewToken = null;
+      _speaker.cancelPreview(token);
+    }
     // Providers can't change while the tree is being torn down: right after.
     final pending = _pending();
     if (pending != null) scheduleMicrotask(() => unawaited(_store.update(pending)));
@@ -260,9 +267,12 @@ class _CompanionVoicePageState extends ConsumerState<CompanionVoicePage> {
     }
     // On only with a voice that can be heard: she says hello in it.
     final next = _fromFields(s).copyWith(on: true);
+    final token = ++_previewSerial;
+    _ownedPreviewToken = token;
     setState(() => _preview = '');
     widget.beforePreview?.call();
-    final why = await _speaker.preview(_speaking(next), context.l10n.companionVoiceHello);
+    final why = await _speaker.preview(_speaking(next), context.l10n.companionVoiceHello, token: token);
+    if (_ownedPreviewToken == token) _ownedPreviewToken = null;
     if (!mounted) return;
     setState(() => _preview = why ?? 'ok');
     if (why == null) await _set(next);
@@ -270,10 +280,13 @@ class _CompanionVoicePageState extends ConsumerState<CompanionVoicePage> {
 
   Future<void> _try(CompanionVoiceSettings s) async {
     _flush();
+    final token = ++_previewSerial;
+    _ownedPreviewToken = token;
     setState(() => _preview = '');
     final hello = widget.shared ? context.l10n.speechVoiceHello : context.l10n.companionVoiceHello;
     widget.beforePreview?.call();
-    final why = await _speaker.preview(_speaking(_fromFields(s)), hello);
+    final why = await _speaker.preview(_speaking(_fromFields(s)), hello, token: token);
+    if (_ownedPreviewToken == token) _ownedPreviewToken = null;
     if (mounted) setState(() => _preview = why ?? 'ok');
   }
 

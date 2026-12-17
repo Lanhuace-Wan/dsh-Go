@@ -637,10 +637,23 @@ class _CompanionLogState extends State<CompanionLog> {
     super.dispose();
   }
 
+  /// Collapses the full log's top orb & filter strip once scrolled back into history.
+  bool _headerCompact = false;
+
   /// Near the top (the end of a reversed list): fetch what came before.
+  /// Also collapses the full-log header when scrolling up through messages.
   bool _onScroll(ScrollNotification notification) {
+    if (notification.depth != 0) return false;
+    if (widget.layout == CompanionLogLayout.full && !_framing && !_searching) {
+      final compact = notification.metrics.pixels > 48;
+      if (compact != _headerCompact) {
+        setState(() => _headerCompact = compact);
+      }
+    }
     // The history's own scrolling, not a wide formula's or table's inside it.
-    if (notification.depth == 0 && !_stalled && notification.metrics.extentAfter < 240) unawaited(_load());
+    if (widget.onLoadOlder != null && !widget.loadingOlder && !_narrowed && !_stalled && notification.metrics.extentAfter < 240) {
+      unawaited(_load());
+    }
     return false;
   }
 
@@ -756,9 +769,9 @@ class _CompanionLogState extends State<CompanionLog> {
               IgnorePointer(
                 child: Align(
                   alignment: Alignment.topCenter,
-                  child: FractionallySizedBox(
-                    heightFactor: 0.06,
-                    widthFactor: 1,
+                  child: SizedBox(
+                    height: 16,
+                    width: double.infinity,
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
@@ -784,7 +797,7 @@ class _CompanionLogState extends State<CompanionLog> {
             child: listView,
           );
     return NotificationListener<ScrollNotification>(
-      onNotification: older && !narrowed ? _onScroll : null,
+      onNotification: _onScroll,
       child: faded,
     );
   }
@@ -1024,10 +1037,12 @@ class _CompanionLogState extends State<CompanionLog> {
     final media = MediaQuery.of(context);
     final padding = media.padding;
     final activity = widget.activity;
-    const radius = _orbSize / 2;
+    final compact = _headerCompact && !_framing && !_searching && _filter == CompanionLogFilter.all;
+    final orbSize = compact ? 40.0 : _orbSize;
+    final radius = orbSize / 2;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final center = Offset(constraints.maxWidth / 2, padding.top + _orbTop + radius);
+        final center = Offset(constraints.maxWidth / 2, padding.top + _orbTop + (compact ? 22.0 : radius));
         if (_portrait != (center, radius)) {
           _portrait = (center, radius);
           WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1092,8 +1107,10 @@ class _CompanionLogState extends State<CompanionLog> {
                         children: [
                           Padding(
                             padding: EdgeInsets.fromLTRB(companionEdge, padding.top + _orbTop, companionEdge, 0),
-                            child: SizedBox(
-                              height: _orbSize,
+                            child: AnimatedContainer(
+                              duration: AppMotion.of(context, AppMotion.quick),
+                              curve: AppMotion.glide,
+                              height: compact ? 44.0 : _orbSize,
                               child: Stack(
                                 alignment: Alignment.center,
                                 children: [
@@ -1144,7 +1161,11 @@ class _CompanionLogState extends State<CompanionLog> {
                                           : (details) => _frameTo(details.globalPosition, 1),
                                       onLongPressEnd: widget.onOrbFrame == null ? null : (_) => _frameEnd(),
                                       onLongPressCancel: widget.onOrbFrame == null ? null : _frameCancel,
-                                      child: _Orb(speaking: activity == CompanionActivity.speaking, framing: _framing),
+                                      child: _Orb(
+                                        size: orbSize,
+                                        speaking: activity == CompanionActivity.speaking,
+                                        framing: _framing,
+                                      ),
                                     ),
                                   ),
                                   Align(
@@ -1160,6 +1181,7 @@ class _CompanionLogState extends State<CompanionLog> {
                                               _frameEnd();
                                               setState(() {
                                                 _framing = false;
+                                                _headerCompact = false;
                                                 _searching = !_searching;
                                                 if (!_searching) {
                                                   _search.clear();
@@ -1187,67 +1209,78 @@ class _CompanionLogState extends State<CompanionLog> {
                               ),
                             ),
                           ),
-                          const SizedBox(height: 6),
-                          // Her name, and what she's doing beside it, under her ball.
-                          Semantics(
-                            header: true,
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 72),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Flexible(
-                                    child: Text(
-                                      widget.name,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-                                    ),
+                          AnimatedSize(
+                            duration: AppMotion.of(context, AppMotion.quick),
+                            curve: AppMotion.glide,
+                            child: compact
+                                ? const SizedBox(height: 6)
+                                : Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      const SizedBox(height: 6),
+                                      // Her name, and what she's doing beside it, under her ball.
+                                      Semantics(
+                                        header: true,
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 72),
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: [
+                                              Flexible(
+                                                child: Text(
+                                                  widget.name,
+                                                  maxLines: 1,
+                                                  overflow: TextOverflow.ellipsis,
+                                                  style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                                                ),
+                                              ),
+                                              if (activity != null) ...[
+                                                const SizedBox(width: 8),
+                                                Container(
+                                                  width: 6,
+                                                  height: 6,
+                                                  decoration: BoxDecoration(
+                                                    color: companionActivityDot(context, activity),
+                                                    shape: BoxShape.circle,
+                                                  ),
+                                                ),
+                                                const SizedBox(width: 5),
+                                                Flexible(
+                                                  child: Text(
+                                                    companionActivityLabel(context, activity),
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: theme.textTheme.labelMedium?.copyWith(color: colors.textTertiary),
+                                                  ),
+                                                ),
+                                              ],
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 10),
+                                      SizedBox(
+                                        height: 36,
+                                        child: AnimatedSwitcher(
+                                          duration: AppMotion.of(context, AppMotion.quick),
+                                          child: _framing
+                                              ? _frameBar(context)
+                                              : _searching
+                                              ? _searchField(context)
+                                              : _filters(context),
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  if (activity != null) ...[
-                                    const SizedBox(width: 8),
-                                    Container(
-                                      width: 6,
-                                      height: 6,
-                                      decoration: BoxDecoration(
-                                        color: companionActivityDot(context, activity),
-                                        shape: BoxShape.circle,
-                                      ),
-                                    ),
-                                    const SizedBox(width: 5),
-                                    Flexible(
-                                      child: Text(
-                                        companionActivityLabel(context, activity),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.labelMedium?.copyWith(color: colors.textTertiary),
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            ),
                           ),
                         ],
                       ),
                     ),
                   ),
-                  const SizedBox(height: 10),
-                  SizedBox(
-                    height: 36,
-                    child: AnimatedSwitcher(
-                      duration: AppMotion.of(context, AppMotion.quick),
-                      child: _framing
-                          ? _frameBar(context)
-                          : _searching
-                          ? _searchField(context)
-                          : _filters(context),
-                    ),
-                  ),
                   Expanded(
                     child: _list(
                       context,
-                      padding: EdgeInsets.fromLTRB(24, 12, 24, widget.bottomInset + 12),
+                      padding: EdgeInsets.fromLTRB(20, 10, 20, widget.bottomInset + 14),
                       fold: true,
                       stamps: true,
                       topFadeColor: Color.lerp(surfaces.backdropTop, surfaces.backdropBottom, 0.2)!.withValues(
@@ -1388,12 +1421,13 @@ class _Hole extends CustomClipper<Path> {
 /// Her ball in the full log: glass she shows through, lit from above, that
 /// glows a little in the room's colour while she speaks.
 class _Orb extends StatelessWidget {
-  const _Orb({required this.speaking, this.framing = false});
+  const _Orb({required this.speaking, this.framing = false, this.size = _orbSize});
 
   final bool speaking;
 
   /// Being moved in it: its rim lit, steady.
   final bool framing;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -1404,7 +1438,7 @@ class _Orb extends StatelessWidget {
       // Its glow repaints the ball alone, not the log around it.
       builder: (context, voice, _) => RepaintBoundary(
         child: CustomPaint(
-          size: const Size.square(_orbSize),
+          size: Size.square(size),
           painter: _OrbPainter(
             voice: voice,
             rim: framing ? 1 : voice,
@@ -1595,6 +1629,18 @@ class _Stamp extends StatelessWidget {
   }
 }
 
+String _humanizeStepText(BuildContext context, String raw) {
+  final trimmed = raw.trim();
+  final isZh = Localizations.localeOf(context).languageCode == 'zh';
+  return switch (trimmed.toLowerCase()) {
+    'screen' || 'phone_screen' || 'read_screen' => isZh ? '查看了屏幕' : 'Checked screen',
+    'tap' || 'phone_tap' => isZh ? '轻点了屏幕' : 'Tapped screen',
+    'swipe' || 'phone_swipe' => isZh ? '滑动了屏幕' : 'Swiped screen',
+    'open_app' || 'phone_open' => isZh ? '打开了应用' : 'Opened app',
+    _ => trimmed,
+  };
+}
+
 /// A run of what she did, one line until opened. Images any of it brought
 /// back stay in sight either way.
 class _Steps extends StatelessWidget {
@@ -1615,46 +1661,58 @@ class _Steps extends StatelessWidget {
     final surfaces = DshSurfaces.of(context);
     final style = theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary);
     final last = steps.last;
+    final summary = _humanizeStepText(context, last.text);
+    final isHumanized = summary != last.text.trim();
     return Padding(
       padding: EdgeInsets.only(top: first ? 0 : 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Semantics(
-            button: true,
-            expanded: open,
-            child: Pressable(
-              scale: 0.98,
-              onTap: onToggle,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: surfaces.pill.fill,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: surfaces.pill.hairline, width: 0.5),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-                  child: Row(
-                    children: [
-                      Container(width: 10, height: 1.5, color: scheme.primary.withValues(alpha: 0.55)),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          open ? l10n.companionLogSteps(steps.length) : last.text,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: last.code && !open ? AppType.monoSmall(color: colors.textTertiary) : style,
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Semantics(
+              button: true,
+              expanded: open,
+              child: Pressable(
+                scale: 0.98,
+                onTap: onToggle,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: surfaces.pill.fill.withValues(alpha: 0.72),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: surfaces.pill.hairline.withValues(alpha: 0.65), width: 0.5),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Container(width: 8, height: 1.5, color: scheme.primary.withValues(alpha: 0.55)),
+                        const SizedBox(width: 7),
+                        Flexible(
+                          child: Text(
+                            open ? l10n.companionLogSteps(steps.length) : summary,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: last.code && !open && !isHumanized
+                                ? AppType.monoSmall(color: colors.textTertiary)
+                                : style,
+                          ),
                         ),
-                      ),
-                      const SizedBox(width: 8),
-                      if (!open) ...[Text(l10n.companionLogSteps(steps.length), style: style), const SizedBox(width: 4)],
-                      AnimatedRotation(
-                        turns: open ? 0.5 : 0.0,
-                        duration: AppMotion.of(context, AppMotion.quick),
-                        curve: AppMotion.collapseCurve,
-                        child: Icon(AppIcons.expand, size: 14, color: colors.textTertiary),
-                      ),
-                    ],
+                        const SizedBox(width: 6),
+                        if (!open) ...[
+                          Text(' · ', style: style),
+                          Text(l10n.companionLogSteps(steps.length), style: style),
+                          const SizedBox(width: 4),
+                        ],
+                        AnimatedRotation(
+                          turns: open ? 0.5 : 0.0,
+                          duration: AppMotion.of(context, AppMotion.quick),
+                          curve: AppMotion.collapseCurve,
+                          child: Icon(AppIcons.expand, size: 13, color: colors.textTertiary),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -1676,7 +1734,7 @@ class _Steps extends StatelessWidget {
             if (step.tool case final tool?)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: _scoped(richScope, step, ToolImages(view: tool)),
+                child: _scoped(richScope, step, ToolImages(view: tool, inline: true)),
               ),
         ],
       ),
@@ -1696,7 +1754,9 @@ class _Narration extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
-    final style = entry.code
+    final text = _humanizeStepText(context, entry.text);
+    final isHumanized = text != entry.text.trim();
+    final style = entry.code && !isHumanized
         ? AppType.monoSmall(color: colors.textTertiary)
         : theme.textTheme.bodySmall?.copyWith(color: colors.textTertiary);
     return Padding(
@@ -1706,17 +1766,17 @@ class _Narration extends StatelessWidget {
         children: [
           Row(
             children: [
-              Container(width: 14, height: 1, color: colors.textTertiary.withValues(alpha: 0.5)),
+              Container(width: 12, height: 1, color: colors.textTertiary.withValues(alpha: 0.45)),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(entry.text, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
+                child: Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
               ),
             ],
           ),
           if (images && entry.tool != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: _scoped(richScope, entry, ToolImages(view: entry.tool!)),
+              child: _scoped(richScope, entry, ToolImages(view: entry.tool!, inline: true)),
             ),
         ],
       ),
@@ -1825,6 +1885,9 @@ class _LogLine extends StatelessWidget {
         : null;
 
     if (bubbleCards) {
+      final dark = theme.brightness == Brightness.dark;
+      final herFill = Color.lerp(surfaces.backdropTop, Colors.white, dark ? 0.075 : 0.78)!;
+      final youFill = Color.lerp(surfaces.userBubble, scheme.primary, dark ? 0.24 : 0.14)!;
       final bubbleRadius = her
           ? const BorderRadius.only(
               topLeft: Radius.circular(18),
@@ -1840,10 +1903,12 @@ class _LogLine extends StatelessWidget {
             );
       final bubble = DecoratedBox(
         decoration: BoxDecoration(
-          color: her ? surfaces.card.fill : surfaces.userBubble,
+          color: her ? herFill : youFill,
           borderRadius: bubbleRadius,
           border: Border.all(
-            color: her ? surfaces.card.hairline : scheme.primary.withValues(alpha: 0.22),
+            color: her
+                ? scheme.onSurface.withValues(alpha: dark ? 0.08 : 0.06)
+                : scheme.primary.withValues(alpha: dark ? 0.36 : 0.24),
             width: 0.6,
           ),
         ),

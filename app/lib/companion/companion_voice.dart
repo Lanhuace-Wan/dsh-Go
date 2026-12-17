@@ -312,35 +312,49 @@ class CompanionSpeaker {
     unawaited(_voice.stop());
   }
 
+  int _activePreviewToken = 0;
+
+  /// Cancels an in-flight preview owned by [token] without interrupting newer
+  /// formal playback from another surface.
+  void cancelPreview(int token) {
+    if (token != 0 && _activePreviewToken == token) {
+      _activePreviewToken = 0;
+      stop();
+    }
+  }
+
   /// Says [text] with [next] at once, for the person to hear what they set up.
   /// Null when it played; else why not.
-  Future<String?> preview(CompanionVoiceSettings next, String text) async {
+  Future<String?> preview(CompanionVoiceSettings next, String text, {int? token}) async {
     settings = next;
     stop();
     final generation = _generation;
     final id = 'preview-${++_previews}';
+    final previewToken = token ?? _previews;
+    _activePreviewToken = previewToken;
     if (next.source == CompanionVoiceSource.system) {
       final ready = await _voice.ready();
-      if (generation != _generation) return 'cancelled';
+      if (generation != _generation || _activePreviewToken != previewToken) return 'cancelled';
       if (!ready) return 'no-phone-voice';
       final accepted = await _voice.speak(id, text, flush: true);
-      if (generation != _generation) return 'cancelled';
+      if (generation != _generation || _activePreviewToken != previewToken) return 'cancelled';
       return accepted ? null : 'no-phone-voice';
     }
     if (!next.configured) return 'not-set-up';
     if (_ohos) return lastError = 'unsupported voice format';
     try {
       final audio = await _download(next, text);
-      if (generation != _generation) return 'cancelled';
+      if (generation != _generation || _activePreviewToken != previewToken) return 'cancelled';
       final file = await _write(id, audio);
       _files[id] = file;
-      if (generation != _generation) return 'cancelled';
+      if (generation != _generation || _activePreviewToken != previewToken) return 'cancelled';
       final accepted = await _voice.play(id, file.path);
-      if (generation != _generation) return 'cancelled';
+      if (generation != _generation || _activePreviewToken != previewToken) return 'cancelled';
       return accepted ? null : 'cannot play ${audio.ext}';
     } on CompanionVoiceError catch (error) {
-      return generation == _generation ? error.reason : 'cancelled';
+      return generation == _generation && _activePreviewToken == previewToken ? error.reason : 'cancelled';
     } finally {
+      if (_activePreviewToken == previewToken) _activePreviewToken = 0;
       // Android has opened the descriptor and iOS has loaded the clip before
       // play answers. A refusal or a later stop may send no terminal event.
       _finish(id);
@@ -445,7 +459,17 @@ class CompanionSpeaker {
           if (!started) {
             _events.add(CompanionVoiceEvent(CompanionVoiceEventType.error, line.id));
           } else {
-            await end.future.timeout(const Duration(minutes: 1), onTimeout: () {});
+            var timedOut = false;
+            await end.future.timeout(
+              const Duration(minutes: 1),
+              onTimeout: () {
+                timedOut = true;
+              },
+            );
+            if (timedOut && line.generation == _generation && !_events.isClosed) {
+              _ends.remove(line.id);
+              _events.add(CompanionVoiceEvent(CompanionVoiceEventType.error, line.id));
+            }
           }
         } finally {
           _finish(line.id);

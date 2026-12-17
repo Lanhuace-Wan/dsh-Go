@@ -136,11 +136,16 @@ class _CompanionAppearanceSheetState extends ConsumerState<_CompanionAppearanceS
                     ),
                     child: Text(l10n.companionAppearanceReset),
                   ),
+                IconButton(
+                  tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                  icon: const Icon(AppIcons.close, size: 19),
+                ),
               ],
             ),
             Flexible(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(kSheetGutter, 2, kSheetGutter, 20),
+                padding: const EdgeInsets.fromLTRB(kSheetGutter, 2, kSheetGutter, 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
@@ -152,7 +157,7 @@ class _CompanionAppearanceSheetState extends ConsumerState<_CompanionAppearanceS
                         name: widget.companionName ?? l10n.companionDefaultName,
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 14),
 
                     // ── Room backdrop ────────────────────────────────────────────
                     _SectionHeading(l10n.companionAppearanceBackdrop),
@@ -171,7 +176,7 @@ class _CompanionAppearanceSheetState extends ConsumerState<_CompanionAppearanceS
                     ExpandReveal(
                       open: appearance.backdrop == CompanionBackdropKind.scene,
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 12),
+                        padding: const EdgeInsets.only(top: 10),
                         child: _ScenePresetGrid(
                           appearance: appearance,
                           selected: appearance.scene,
@@ -185,7 +190,7 @@ class _CompanionAppearanceSheetState extends ConsumerState<_CompanionAppearanceS
                     ExpandReveal(
                       open: appearance.backdrop == CompanionBackdropKind.image,
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 12),
+                        padding: const EdgeInsets.only(top: 10),
                         child: _CustomImageControls(
                           appearance: appearance,
                           picking: _pickingImage,
@@ -199,11 +204,11 @@ class _CompanionAppearanceSheetState extends ConsumerState<_CompanionAppearanceS
                         ),
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 16),
 
                     // ── Accent color ─────────────────────────────────────────────
                     _SectionHeading(l10n.companionAppearanceTheme),
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 8),
                     _AccentPaletteStrip(
                       appearance: appearance,
                       appAccent: appAccent,
@@ -215,7 +220,7 @@ class _CompanionAppearanceSheetState extends ConsumerState<_CompanionAppearanceS
                     ExpandReveal(
                       open: appearance.accent == CompanionAccentChoice.custom,
                       child: Padding(
-                        padding: const EdgeInsets.only(top: 12),
+                        padding: const EdgeInsets.only(top: 10),
                         child: GlassSurface(
                           tier: GlassTier.card,
                           borderRadius: AppShape.radiusMd,
@@ -228,7 +233,7 @@ class _CompanionAppearanceSheetState extends ConsumerState<_CompanionAppearanceS
                         ),
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 16),
 
                     // ── Brightness ───────────────────────────────────────────────
                     _SectionHeading(l10n.companionAppearanceBrightness),
@@ -286,13 +291,13 @@ class _RoomPreviewCard extends StatelessWidget {
     return ClipRSuperellipse(
       borderRadius: AppShape.radiusLg,
       child: SizedBox(
-        height: 158,
+        height: 140,
         child: Stack(
           fit: StackFit.expand,
           children: [
             CompanionBackdropSwatch(appearance: appearance),
             Padding(
-              padding: const EdgeInsets.fromLTRB(14, 12, 14, 10),
+              padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -449,8 +454,8 @@ class _BackdropKindRow extends StatelessWidget {
     final l10n = context.l10n;
     final items = [
       (CompanionBackdropKind.theme, AppIcons.generating, l10n.companionBackdropTheme),
-      (CompanionBackdropKind.water, AppIcons.companionInvite, l10n.companionBackdropWater),
-      (CompanionBackdropKind.scene, AppIcons.theme, l10n.companionBackdropScene),
+      (CompanionBackdropKind.water, AppIcons.webSearch, l10n.companionBackdropWater),
+      (CompanionBackdropKind.scene, AppIcons.gallery, l10n.companionBackdropScene),
       (CompanionBackdropKind.image, AppIcons.image, l10n.companionBackdropImage),
     ];
     return Row(
@@ -785,7 +790,8 @@ class _AccentPaletteStrip extends StatelessWidget {
       (CompanionAccentChoice.dusk, AppAccent.dusk.label, AppAccent.dusk.seedFor(brightness), false),
       (CompanionAccentChoice.turquoise, AppAccent.turquoise.label, AppAccent.turquoise.seedFor(brightness), false),
       (CompanionAccentChoice.amber, AppAccent.amber.label, AppAccent.amber.seedFor(brightness), false),
-      (CompanionAccentChoice.graphite, AppAccent.graphite.label, AppAccent.graphite.seedFor(brightness), false),
+      // Keep Graphite visually dark-charcoal in both light & dark themes so it matches its name.
+      (CompanionAccentChoice.graphite, AppAccent.graphite.label, const Color(0xFF4B515B), false),
       (CompanionAccentChoice.custom, l10n.phoneAccentCustom, null, true),
     ];
 

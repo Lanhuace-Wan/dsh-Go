@@ -104,6 +104,7 @@ class CompanionStageEvents {
     required this.onWake,
     required this.onMood,
     required this.onObject,
+    this.onObjectGesture,
     required this.onActivity,
     this.onModel,
     this.onProbe,
@@ -128,6 +129,9 @@ class CompanionStageEvents {
 
   /// One of her things was tapped: `snack`, `play` or `rest`.
   final ValueChanged<String> onObject;
+
+  /// Optional richer callback receiving both object id and gesture (`tap` / `drag`).
+  final void Function(String id, String gesture)? onObjectGesture;
 
   /// What she's doing changed (also when it ran out): `idle` / `snack` / `play` / `rest`.
   final ValueChanged<String> onActivity;
@@ -464,7 +468,14 @@ class _CompanionStageState extends State<CompanionStage> with WidgetsBindingObse
         if (mood is String) events.onMood(mood);
       case 'object':
         final id = message['id'];
-        if (id is String && const {'snack', 'play', 'rest'}.contains(id)) events.onObject(id);
+        if (id is String && const {'snack', 'play', 'rest'}.contains(id)) {
+          final gesture = message['gesture'] is String ? message['gesture']! as String : 'tap';
+          if (events.onObjectGesture != null) {
+            events.onObjectGesture!(id, gesture);
+          } else {
+            events.onObject(id);
+          }
+        }
       case 'activity':
         final name = message['name'];
         if (name is String) events.onActivity(name);

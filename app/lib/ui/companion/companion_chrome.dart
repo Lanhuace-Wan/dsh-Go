@@ -449,11 +449,7 @@ class CompanionSpeech extends StatelessWidget {
         ),
       );
     } else if (words != null) {
-      // Reserve headroom for the delicate header bar while keeping total height
-      // strictly within the 0.26*height + 40 geometry budget.
-      final hasHeader = (speakerName != null && speakerName!.isNotEmpty) || onPullBack != null || error;
-      final headerReserve = hasHeader ? 20.0 : 0.0;
-      final maxHeight = math.max(56.0, MediaQuery.sizeOf(context).height * 0.26 - headerReserve);
+      final compact = !error && words.length <= 28 && !words.contains('\n');
       final dotColor = error
           ? colors.danger
           : (activity != null ? companionActivityDot(context, activity!) : scheme.primary);
@@ -464,125 +460,208 @@ class CompanionSpeech extends StatelessWidget {
             )
           : baseGlass;
 
-      bubble = Semantics(
-        key: const ValueKey('words'),
-        liveRegion: true,
-        child: SizedBox(
-          width: double.infinity,
-          child: GlassSurface(
-            tier: GlassTier.card,
-            style: cardStyle,
-            grouped: true,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(24),
-              topRight: Radius.circular(24),
-              bottomRight: Radius.circular(24),
-              bottomLeft: Radius.circular(10),
-            ),
-            padding: EdgeInsets.fromLTRB(18, hasHeader ? 10 : 12, 18, 13),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (hasHeader)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 5),
-                    child: SizedBox(
-                      height: 18,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          if (onPullBack != null)
-                            GestureDetector(
-                              behavior: HitTestBehavior.opaque,
-                              onTap: onPullBack,
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                                child: Container(
-                                  width: 28,
-                                  height: 3,
-                                  decoration: BoxDecoration(
-                                    color: scheme.onSurface.withValues(alpha: 0.22),
-                                    borderRadius: BorderRadius.circular(2),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          Row(
-                            children: [
-                              if (error) ...[
-                                Icon(AppIcons.warning, size: 13, color: colors.danger),
-                                const SizedBox(width: 6),
-                              ] else if (speakerName != null && speakerName!.isNotEmpty) ...[
-                                Container(
-                                  width: 6,
-                                  height: 6,
-                                  decoration: BoxDecoration(
-                                    color: dotColor,
-                                    shape: BoxShape.circle,
-                                    boxShadow: [BoxShadow(color: dotColor.withValues(alpha: 0.45), blurRadius: 5)],
-                                  ),
-                                ),
-                                const SizedBox(width: 7),
-                              ],
-                              if (speakerName case final name? when name.isNotEmpty)
-                                Flexible(
-                                  child: Text(
-                                    name,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.labelMedium?.copyWith(
-                                      color: error ? colors.danger : scheme.onSurfaceVariant,
-                                      fontWeight: FontWeight.w600,
-                                      letterSpacing: 0.2,
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+      if (compact) {
+        final screenWidth = MediaQuery.sizeOf(context).width;
+        final compactCard = GlassSurface(
+          tier: GlassTier.card,
+          style: cardStyle,
+          grouped: true,
+          borderRadius: const BorderRadius.only(
+            topLeft: Radius.circular(20),
+            topRight: Radius.circular(20),
+            bottomRight: Radius.circular(20),
+            bottomLeft: Radius.circular(8),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 11),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 6,
+                height: 6,
+                margin: const EdgeInsets.only(right: 8),
+                decoration: BoxDecoration(
+                  color: dotColor,
+                  shape: BoxShape.circle,
+                  boxShadow: [BoxShadow(color: dotColor.withValues(alpha: 0.45), blurRadius: 5)],
+                ),
+              ),
+              if (speakerName case final name? when name.isNotEmpty) ...[
+                Text(
+                  name,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: scheme.onSurfaceVariant,
+                    fontWeight: FontWeight.w600,
                   ),
-                ConstrainedBox(
-                  constraints: BoxConstraints(maxHeight: maxHeight),
-                  child: ShaderMask(
-                    blendMode: BlendMode.dstIn,
-                    shaderCallback: (rect) => const LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      stops: [0, 0.08, 1],
-                      colors: [Color(0x00FFFFFF), Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
-                    ).createShader(rect),
-                    child: _PullBack(
+                ),
+                const SizedBox(width: 7),
+              ],
+              Flexible(
+                child: Text(
+                  words,
+                  key: textKey,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    height: 1.42,
+                    color: scheme.onSurface,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+        bubble = Semantics(
+          key: const ValueKey('words'),
+          liveRegion: true,
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: math.min(screenWidth * 0.86, 360)),
+              child: onPullBack == null
+                  ? compactCard
+                  : _PullBack(
                       onPull: onPullBack,
                       onFrame: onFrame,
                       child: SingleChildScrollView(
                         reverse: true,
-                        // Even a short line can be pulled on.
-                        physics: onPullBack == null
-                            ? null
-                            : const AlwaysScrollableScrollPhysics(parent: ClampingScrollPhysics()),
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text(
-                            words,
-                            key: textKey,
-                            style: theme.textTheme.bodyLarge?.copyWith(
-                              height: 1.56,
-                              color: error ? colors.danger : scheme.onSurface,
+                        physics: const AlwaysScrollableScrollPhysics(parent: ClampingScrollPhysics()),
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.opaque,
+                          onTap: onPullBack,
+                          child: compactCard,
+                        ),
+                      ),
+                    ),
+            ),
+          ),
+        );
+      } else {
+        // Reserve headroom for the delicate header bar while keeping total height
+        // strictly within the 0.26*height + 40 geometry budget.
+        final hasHeader = (speakerName != null && speakerName!.isNotEmpty) || onPullBack != null || error;
+        final headerReserve = hasHeader ? 20.0 : 0.0;
+        final maxHeight = math.max(56.0, MediaQuery.sizeOf(context).height * 0.26 - headerReserve);
+
+        bubble = Semantics(
+          key: const ValueKey('words'),
+          liveRegion: true,
+          child: SizedBox(
+            width: double.infinity,
+            child: GlassSurface(
+              tier: GlassTier.card,
+              style: cardStyle,
+              grouped: true,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(22),
+                topRight: Radius.circular(22),
+                bottomRight: Radius.circular(22),
+                bottomLeft: Radius.circular(8),
+              ),
+              padding: EdgeInsets.fromLTRB(16, hasHeader ? 9 : 11, 16, 12),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (hasHeader)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: SizedBox(
+                        height: 18,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            if (onPullBack != null)
+                              GestureDetector(
+                                behavior: HitTestBehavior.opaque,
+                                onTap: onPullBack,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                                  child: Container(
+                                    width: 26,
+                                    height: 3,
+                                    decoration: BoxDecoration(
+                                      color: scheme.onSurface.withValues(alpha: 0.24),
+                                      borderRadius: BorderRadius.circular(2),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            Row(
+                              children: [
+                                if (error) ...[
+                                  Icon(AppIcons.warning, size: 13, color: colors.danger),
+                                  const SizedBox(width: 6),
+                                ] else if (speakerName != null && speakerName!.isNotEmpty) ...[
+                                  Container(
+                                    width: 6,
+                                    height: 6,
+                                    decoration: BoxDecoration(
+                                      color: dotColor,
+                                      shape: BoxShape.circle,
+                                      boxShadow: [BoxShadow(color: dotColor.withValues(alpha: 0.45), blurRadius: 5)],
+                                    ),
+                                  ),
+                                  const SizedBox(width: 7),
+                                ],
+                                if (speakerName case final name? when name.isNotEmpty)
+                                  Flexible(
+                                    child: Text(
+                                      name,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.labelMedium?.copyWith(
+                                        color: error ? colors.danger : scheme.onSurfaceVariant,
+                                        fontWeight: FontWeight.w600,
+                                        letterSpacing: 0.2,
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: maxHeight),
+                    child: ShaderMask(
+                      blendMode: BlendMode.dstIn,
+                      shaderCallback: (rect) => const LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        stops: [0, 0.08, 1],
+                        colors: [Color(0x00FFFFFF), Color(0xFFFFFFFF), Color(0xFFFFFFFF)],
+                      ).createShader(rect),
+                      child: _PullBack(
+                        onPull: onPullBack,
+                        onFrame: onFrame,
+                        child: SingleChildScrollView(
+                          reverse: true,
+                          // Even a short line can be pulled on.
+                          physics: onPullBack == null
+                              ? null
+                              : const AlwaysScrollableScrollPhysics(parent: ClampingScrollPhysics()),
+                          child: Padding(
+                            padding: const EdgeInsets.only(top: 3),
+                            child: Text(
+                              words,
+                              key: textKey,
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                height: 1.54,
+                                color: error ? colors.danger : scheme.onSurface,
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
+        );
+      }
     }
     return _Rise(onFrame: onFrame, child: bubble);
   }
@@ -1138,10 +1217,28 @@ class CompanionComposer extends StatelessWidget {
       grouped: true,
       borderRadius: BorderRadius.circular(_keySize / 2 + _keyInset),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(18, _keyInset, _keyInset, _keyInset),
+        padding: EdgeInsets.fromLTRB(
+          onCall != null && !hasText && !running && !listening ? _keyInset : 18,
+          _keyInset,
+          _keyInset,
+          _keyInset,
+        ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
+            // Keep the voice call trigger away from the dictation mic on the
+            // right edge to prevent accidental calls during one-handed typing.
+            if (onCall != null && !hasText && !running && !listening) ...[
+              _ComposerKey(icon: AppIcons.call, label: l10n.speechCallTile, filled: false, onTap: onCall),
+              Padding(
+                padding: const EdgeInsets.only(left: 2, right: 10, bottom: 11),
+                child: Container(
+                  width: 1,
+                  height: 18,
+                  color: scheme.onSurface.withValues(alpha: 0.12),
+                ),
+              ),
+            ],
             if (listening)
               Padding(
                 padding: const EdgeInsets.only(right: 10, bottom: 16),
@@ -1186,10 +1283,6 @@ class CompanionComposer extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            if (onCall != null && !hasText && !running) ...[
-              _ComposerKey(icon: AppIcons.call, label: l10n.speechCallTile, filled: false, onTap: onCall),
-              const SizedBox(width: 4),
-            ],
             AnimatedSwitcher(
               duration: AppMotion.of(context, AppMotion.quick),
               switchInCurve: AppMotion.enter,

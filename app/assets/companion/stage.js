@@ -1274,7 +1274,13 @@
   }
 
   function useProp(name) {
-    post({ type: 'object', id: name });
+    if (!props[name]) return;
+    // Reject while another prop show is playing so Flutter speech & animation stay in sync.
+    if (home.show) {
+      squash(name);
+      return;
+    }
+    post({ type: 'object', id: name, gesture: 'tap' });
     showProp(name);
   }
 
@@ -1629,6 +1635,17 @@
     return { distance: Math.hypot(a.x - b.x, a.y - b.y), midX: (a.x + b.x) / 2, midY: (a.y + b.y) / 2 };
   }
 
+  function finishHeldEmotion() {
+    if (life.hugging) {
+      life.hugging = false;
+      life.emotionUntil = Math.min(life.emotionUntil, performance.now() + 1800);
+    }
+    if (life.patting) {
+      life.patting = false;
+      life.emotionUntil = Math.min(life.emotionUntil, performance.now() + 1600);
+    }
+  }
+
   if (!FLOAT) canvas.addEventListener('pointerdown', (e) => {
     canvas.setPointerCapture(e.pointerId);
     pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -1636,16 +1653,15 @@
     if (pointers.size === 2) {
       const info = pinchInfo();
       Object.assign(gesture, { pinching: true, pinch: info.distance, zoom: camera.zoom, midX: info.midX, midY: info.midY, camX: camera.x, camY: camera.y });
-      // A second finger means zooming: no hug, and a carried snack goes back.
+      // A second finger means zooming: no hug/pat (and release any 30s held emotion), and a carried snack goes back.
       if (press) clearTimeout(press.hugTimer);
       if (press?.dragging) {
         scene.drop();
         life.expecting = 0;
       }
-      life.hugging = false;
+      finishHeldEmotion();
       press = null;
       life.pointer = null;
-      life.patting = false;
       return;
     }
     if (pointers.size > 2) return;
@@ -1710,7 +1726,7 @@
     const warm = warmColor();
     if (e.type === 'pointerup' && Math.hypot(at[0] - mouth[0], at[1] - mouth[1]) < FEED_RADIUS) {
       scene.marks.toss(at, mouth, warm, { arc: 8, life: 0.28 });
-      post({ type: 'object', id: 'snack' });
+      post({ type: 'object', id: 'snack', gesture: 'drag' });
       const epoch = transientEpoch;
       setTimeout(() => {
         if (epoch !== transientEpoch) return;
@@ -1736,8 +1752,9 @@
       camera.zoom = clamp(gesture.zoom * (info.distance / (gesture.pinch || 1)), 0.55, 3.2);
       const rect = canvas.getBoundingClientRect();
       const aspect = canvas.height / canvas.width;
-      camera.x = gesture.camX - (((info.midX - gesture.midX) / rect.width) * 2) / (camera.zoom * aspect);
-      camera.y = gesture.camY + (((info.midY - gesture.midY) / rect.height) * 2) / camera.zoom;
+      const maxPan = clamp(0.85 + (camera.zoom - 0.55) * 0.45, 0.75, 1.8);
+      camera.x = clamp(gesture.camX - (((info.midX - gesture.midX) / rect.width) * 2) / (camera.zoom * aspect), -maxPan, maxPan);
+      camera.y = clamp(gesture.camY + (((info.midY - gesture.midY) / rect.height) * 2) / camera.zoom, -maxPan, maxPan);
       return;
     }
     if (!press || press.id !== e.pointerId) return;
@@ -1782,16 +1799,13 @@
       }
     }
     if (!press || press.id !== e.pointerId) return;
-    const quick = e.type === 'pointerup' && e.timeStamp - press.at < 420 && press.travel < 14;
+    // Eliminate the 420–650ms dead zone: any release before hug/pat activates counts as a tap.
+    const quick = e.type === 'pointerup' && e.timeStamp - press.at < HUG_MS && press.travel < 20;
     clearTimeout(press.hugTimer);
     if (press.dragging) {
       endDrag(e);
-    } else if (press.hugging) {
-      life.hugging = false;
-      life.emotionUntil = performance.now() + 1800;
-    } else if (life.patting) {
-      life.patting = false;
-      life.emotionUntil = performance.now() + 1600;
+    } else if (press.hugging || life.patting) {
+      finishHeldEmotion();
     } else if (quick && press.prop) {
       useProp(press.prop);
     } else if (quick && press.zone) {
@@ -1860,6 +1874,14 @@
     quiet: () => {
       life.speech = 0;
       life.voice = null;
+    },
+    resetView: () => {
+      if (placeMode !== 'room') return;
+      camera.zoom = Number(adapter?.framing?.zoom) || Number(character.framing?.zoom) || defaultZoom || 1;
+      camera.x = 0;
+      camera.y = Number(adapter?.framing?.y ?? character.framing?.y) || 0;
+      roomView = { zoom: camera.zoom, x: camera.x, y: camera.y };
+      post({ type: 'view', ...roomView });
     },
     // Her voice from a speech API: how loud it is every frameMs, from now.
     loudness: ({ levels, frameMs }) => {
@@ -2553,6 +2575,7 @@
     life.glance = null;
     life.hugging = false;
     life.hug = 0;
+    life.emotionUntil = 0;
     life.expecting = 0;
     life.expect = 0;
     home.show = null;

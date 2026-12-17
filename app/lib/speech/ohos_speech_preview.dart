@@ -61,9 +61,19 @@ class OhosSpeechSpeaker implements CompanionSpeaker {
     if (!_events.isClosed) _events.add(CompanionVoiceEvent(CompanionVoiceEventType.error, id));
   }
 
+  int? _activePreviewToken;
+
   @override
-  Future<String?> preview(CompanionVoiceSettings next, String text) {
+  void cancelPreview(int token) {
+    if (_activePreviewToken != token) return;
+    _activePreviewToken = null;
     stop();
+  }
+
+  @override
+  Future<String?> preview(CompanionVoiceSettings next, String text, {int? token}) {
+    stop();
+    _activePreviewToken = token;
     settings = next;
     if (_disposed) return Future.value('audio output closed');
     if (!next.usesDeepSeekSpeech && next.source == CompanionVoiceSource.system) return _previewPhone(next, text);

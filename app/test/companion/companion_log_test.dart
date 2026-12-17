@@ -681,7 +681,7 @@ void main() {
       await tester.pump();
     }
     final before = loads;
-    await tester.tap(find.text('她看屏说的'));
+    await tester.tap(find.text('你的伙伴看屏说的'));
     for (var i = 0; i < 6; i++) {
       await tester.pump();
     }
@@ -870,7 +870,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     final (center, radius) = portrait!;
-    const hint = '拖动挪她，双指缩放';
+    const hint = '拖动调整位置，双指缩放';
     expect(find.text(hint), findsNothing);
 
     // Held, then moved without letting go: she follows at once.
@@ -968,7 +968,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     final (center, radius) = portrait!;
-    const hint = '拖动挪她，双指缩放';
+    const hint = '拖动调整位置，双指缩放';
 
     // Held still: moving her starts, nothing is kept.
     final still = await tester.startGesture(center);
@@ -1117,7 +1117,7 @@ void main() {
     ];
     await tester.pumpWidget(room(entries, layout: CompanionLogLayout.full));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('她看屏说的'));
+    await tester.tap(find.text('你的伙伴看屏说的'));
     await tester.pumpAndSettle();
     expect(find.text('在呀。'), findsNothing);
 
@@ -1143,7 +1143,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.text('在呀。'), findsOneWidget);
-    await tester.tap(find.text('她看屏说的'));
+    await tester.tap(find.text('你的伙伴看屏说的'));
     await tester.pumpAndSettle();
     expect(find.text('在呀。'), findsNothing);
     expect(find.text('这家火锅看着好辣'), findsOneWidget);

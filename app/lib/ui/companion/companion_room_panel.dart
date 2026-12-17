@@ -326,11 +326,18 @@ class _CompanionSectionNavState extends State<CompanionSectionNav> {
     final activeColor = scheme.primary;
     final idleColor = colors.textTertiary;
 
+    final navGlass = DshSurfaces.of(context).chrome.copyWith(
+      fill: DshSurfaces.of(context).chrome.fallbackFill.withValues(alpha: dark ? 0.88 : 0.92),
+      fallbackFill: DshSurfaces.of(context).chrome.fallbackFill.withValues(alpha: dark ? 0.96 : 0.98),
+      blurSigma: 26,
+    );
+
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
         child: GlassSurface(
           tier: GlassTier.chrome,
+          style: navGlass,
           stadium: true,
           settled: widget.overNativeView ? 0 : 1,
           child: SizedBox(

@@ -42,6 +42,7 @@ import android.view.Display
 import android.view.Gravity
 import android.view.Surface
 import android.view.View
+import android.view.ViewConfiguration
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.animation.OvershootInterpolator
@@ -131,6 +132,12 @@ internal object PetOverlay {
     private lateinit var prefs: SharedPreferences
     private lateinit var sprites: PetSprites
     private val main = Handler(Looper.getMainLooper())
+    private var pendingResidentAsk: Runnable? = null
+
+    private fun cancelPendingResidentAsk() {
+        pendingResidentAsk?.let { main.removeCallbacks(it) }
+        pendingResidentAsk = null
+    }
     private val worker by lazy { Executors.newSingleThreadExecutor { r -> Thread(r, "dsh-pet").apply { isDaemon = true } } }
     private var initialized = false
     @Volatile private var boundAssetContext: Context? = null
@@ -1459,6 +1466,7 @@ internal object PetOverlay {
         }
 
         override fun onDragStart() {
+            cancelPendingResidentAsk()
             if (!alive(ticket)) return
             val v = petView ?: return
             val p = petParams ?: return
@@ -1565,7 +1573,18 @@ internal object PetOverlay {
             }
             if (dimmed) evaluate()
             dismissMenu()
-            if (companionResident) { showAsk(false); return }
+            if (companionResident) {
+                // Wait past the double-tap window so double-tap to enter the room
+                // never flashes the input dialog or clears the current bubble.
+                cancelPendingResidentAsk()
+                val task = Runnable {
+                    pendingResidentAsk = null
+                    if (alive(ticket) && companionResident) showAsk(false)
+                }
+                pendingResidentAsk = task
+                main.postDelayed(task, ViewConfiguration.getDoubleTapTimeout().toLong())
+                return
+            }
             companionView?.tap(x, y) ?: react(if (leftHalf) "tapLeft" else "tapRight", loop = false)
             // One tap used to open the conversation: say where that went, a few times.
             val told = prefs.getInt(K_TAP_HINTS, 0)
@@ -1576,6 +1595,7 @@ internal object PetOverlay {
         }
 
         override fun onTap(leftHalf: Boolean) {
+            cancelPendingResidentAsk()
             if (!alive(ticket)) return
             touched()
             if (dimmed) evaluate()
@@ -1587,6 +1607,7 @@ internal object PetOverlay {
         }
 
         override fun onLongPress(rawX: Float?, rawY: Float?) {
+            cancelPendingResidentAsk()
             if (!alive(ticket)) return
             touched()
             // The fan blooms around where she is: out from the edge first.

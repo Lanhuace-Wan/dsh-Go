@@ -31,6 +31,8 @@ import '../settings/settings_widgets.dart';
 import '../files/table_view.dart';
 import '../shell/page_frame.dart';
 import '../theme/app_icons.dart';
+import '../theme/glass.dart';
+import '../theme/surfaces.dart';
 import '../workspace/directory_picker.dart';
 import 'companion_ask.dart';
 import 'companion_draft_inputs.dart';
@@ -2998,13 +3000,99 @@ class _CompanionTasksPageState extends ConsumerState<CompanionTasksPage> {
             sourceSessionId: widget.allSessions ? null : widget.sourceSessionId,
             limit: _taskLimit + 1,
           );
+    final visibleRows = rows.take(_taskLimit).toList();
+    bool isEnded(MemoryRow row) {
+      final state = row['state'];
+      return row['cancel_requested'] == 1 || state == 'cancelled' || state == 'done' || state == 'failed';
+    }
+
+    final activeRows = [for (final r in visibleRows) if (!isEnded(r)) r];
+    final endedRows = [for (final r in visibleRows) if (isEnded(r)) r];
+    final isZh = Localizations.localeOf(context).languageCode == 'zh';
+
+    Widget buildTaskTile(MemoryRow row, {required bool dimmed}) {
+      final subtitle = row['kind'] == 'phone.map_open'
+          ? companionMapLine(l10n, row, executorId: _executorId)
+          : row['kind'] == 'public.lookup'
+          ? companionLookupLine(l10n, row, executorId: _executorId)
+          : const [
+              'host.notes_to_todo',
+              'host.find_draft',
+              'host.compare_drafts',
+              'host.receipts_to_sheet',
+            ].contains(row['kind'])
+          ? companionNotesLine(l10n, row)
+          : companionReminderLine(l10n, row, executorId: _executorId);
+      final updatedAtMs = row['updated_at_ms'] as int? ?? row['created_at_ms'] as int?;
+      final tile = SettingsTile(
+        icon: row['kind'] == 'phone.map_open'
+            ? AppIcons.plan
+            : const [
+                'host.notes_to_todo',
+                'host.compare_drafts',
+                'host.receipts_to_sheet',
+              ].contains(row['kind'])
+            ? AppIcons.document
+            : row['kind'] == 'host.find_draft' || row['kind'] == 'public.lookup'
+            ? AppIcons.search
+            : AppIcons.reminder,
+        tint: dimmed
+            ? 6
+            : row['kind'] == 'phone.map_open'
+            ? 3
+            : const [
+                'host.notes_to_todo',
+                'host.compare_drafts',
+                'host.receipts_to_sheet',
+              ].contains(row['kind'])
+            ? 1
+            : row['kind'] == 'host.find_draft' || row['kind'] == 'public.lookup'
+            ? 4
+            : 2,
+        title: row['kind'] == 'phone.map_open'
+            ? memory!.store.mapTask(row['task_id']! as String)!['address']! as String
+            : row['kind'] == 'public.lookup'
+            ? row['lookup_question']! as String
+            : row['kind'] == 'host.notes_to_todo'
+            ? l10n.companionNotesTitle
+            : row['kind'] == 'host.find_draft'
+            ? l10n.companionFindTitle
+            : row['kind'] == 'host.compare_drafts'
+            ? l10n.companionCompareTitle
+            : row['kind'] == 'host.receipts_to_sheet'
+            ? l10n.companionReceiptTitle
+            : row['reminder_text'] as String? ?? l10n.companionReminderTextMissing,
+        subtitle: subtitle,
+        value: updatedAtMs != null
+            ? Text(
+                _moment(l10n, updatedAtMs),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              )
+            : null,
+        onTap: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => CompanionTasksPage(memory: memory!, taskId: row['task_id']! as String),
+          ),
+        ),
+      );
+      return dimmed ? Opacity(opacity: 0.68, child: tile) : tile;
+    }
+
     return AppPage.list(
       title: l10n.companionTasksTitle,
       actions: [
-        IconButton(
-          tooltip: l10n.companionReminderCheck,
-          icon: const Icon(AppIcons.refresh),
-          onPressed: memory == null || _busy ? null : _refresh,
+        Padding(
+          padding: const EdgeInsets.only(right: 4),
+          child: GlassSurface(
+            tier: GlassTier.chrome,
+            circle: true,
+            child: IconButton(
+              tooltip: l10n.companionReminderCheck,
+              icon: const Icon(AppIcons.refresh, size: 19),
+              onPressed: memory == null || _busy ? null : _refresh,
+            ),
+          ),
         ),
       ],
       children: [
@@ -3019,82 +3107,49 @@ class _CompanionTasksPageState extends ConsumerState<CompanionTasksPage> {
           if (task == null) EmptyView(icon: AppIcons.reminder, title: l10n.companionTaskMissing) else _detail(task)
         else if (rows.isEmpty)
           EmptyView(icon: AppIcons.reminder, title: l10n.companionTasksEmpty)
-        else
-          FadeSlideIn(
-            child: SheetGroup(
-              children: [
-                for (final row in rows.take(_taskLimit))
-                  SettingsTile(
-                    icon: row['kind'] == 'phone.map_open'
-                        ? AppIcons.plan
-                        : const [
-                            'host.notes_to_todo',
-                            'host.compare_drafts',
-                            'host.receipts_to_sheet',
-                          ].contains(row['kind'])
-                        ? AppIcons.document
-                        : row['kind'] == 'host.find_draft'
-                        ? AppIcons.search
-                        : row['kind'] == 'public.lookup'
-                        ? AppIcons.search
-                        : AppIcons.reminder,
-                    tint: row['kind'] == 'phone.map_open'
-                        ? 3
-                        : const [
-                            'host.notes_to_todo',
-                            'host.compare_drafts',
-                            'host.receipts_to_sheet',
-                          ].contains(row['kind'])
-                        ? 1
-                        : row['kind'] == 'host.find_draft' || row['kind'] == 'public.lookup'
-                        ? 4
-                        : 2,
-                    title: row['kind'] == 'phone.map_open'
-                        ? memory.store.mapTask(row['task_id']! as String)!['address']! as String
-                        : row['kind'] == 'public.lookup'
-                        ? row['lookup_question']! as String
-                        : row['kind'] == 'host.notes_to_todo'
-                        ? l10n.companionNotesTitle
-                        : row['kind'] == 'host.find_draft'
-                        ? l10n.companionFindTitle
-                        : row['kind'] == 'host.compare_drafts'
-                        ? l10n.companionCompareTitle
-                        : row['kind'] == 'host.receipts_to_sheet'
-                        ? l10n.companionReceiptTitle
-                        : row['reminder_text'] as String? ?? l10n.companionReminderTextMissing,
-                    subtitle: row['kind'] == 'phone.map_open'
-                        ? companionMapLine(l10n, row, executorId: _executorId)
-                        : row['kind'] == 'public.lookup'
-                        ? companionLookupLine(l10n, row, executorId: _executorId)
-                        : const [
-                            'host.notes_to_todo',
-                            'host.find_draft',
-                            'host.compare_drafts',
-                            'host.receipts_to_sheet',
-                          ].contains(row['kind'])
-                        ? companionNotesLine(l10n, row)
-                        : companionReminderLine(l10n, row, executorId: _executorId),
-                    onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute<void>(
-                        builder: (_) => CompanionTasksPage(memory: memory, taskId: row['task_id']! as String),
+        else ...[
+          if (activeRows.isNotEmpty)
+            FadeSlideIn(
+              child: SheetGroup(
+                title: endedRows.isNotEmpty ? (isZh ? '进行中' : 'Active') : null,
+                children: [for (final row in activeRows) buildTaskTile(row, dimmed: false)],
+              ),
+            ),
+          if (endedRows.isNotEmpty)
+            FadeSlideIn(
+              child: SheetGroup(
+                title: isZh ? '已结束' : 'Ended',
+                children: [
+                  for (final row in endedRows) buildTaskTile(row, dimmed: true),
+                  if (rows.length > _taskLimit)
+                    Center(
+                      child: TextButton(
+                        onPressed: _busy
+                            ? null
+                            : () {
+                                setState(() => _taskLimit += _taskPageSize);
+                                unawaited(_refresh());
+                              },
+                        child: Text(l10n.companionTasksEarlier),
                       ),
                     ),
-                  ),
-                if (rows.length > _taskLimit)
-                  Center(
-                    child: TextButton(
-                      onPressed: _busy
-                          ? null
-                          : () {
-                              setState(() => _taskLimit += _taskPageSize);
-                              unawaited(_refresh());
-                            },
-                      child: Text(l10n.companionTasksEarlier),
-                    ),
-                  ),
-              ],
+                ],
+              ),
+            )
+          else if (rows.length > _taskLimit)
+            Center(
+              child: TextButton(
+                onPressed: _busy
+                    ? null
+                    : () {
+                        setState(() => _taskLimit += _taskPageSize);
+                        unawaited(_refresh());
+                      },
+                child: Text(l10n.companionTasksEarlier),
+              ),
             ),
-          ),
+          const SizedBox(height: 16),
+        ],
       ],
     );
   }

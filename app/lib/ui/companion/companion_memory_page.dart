@@ -210,11 +210,11 @@ class _CompanionMemoryPageState extends ConsumerState<CompanionMemoryPage> with 
     );
   }
 
-  Future<void> _edit([MemoryRow? row]) async {
+  Future<void> _edit([MemoryRow? row, String? prefill]) async {
     final memory = widget.memory;
-    final initial = row?['text'] as String? ?? '';
+    final initial = row?['text'] as String? ?? prefill ?? '';
     final text = await _editor(context.l10n.companionMemoryEdit, initial, maxLength: _maxLength);
-    if (!mounted || !identical(memory, widget.memory) || text == null || text == initial) return;
+    if (!mounted || !identical(memory, widget.memory) || text == null || (row != null && text == initial)) return;
     final changedValue = normalizeMemoryText(text) != normalizeMemoryText(initial);
     await _write(
       (store) => store.saveManual(
@@ -355,6 +355,18 @@ class _CompanionMemoryPageState extends ConsumerState<CompanionMemoryPage> with 
             ),
           )
         : null;
+    final isZh = Localizations.localeOf(context).languageCode == 'zh';
+    final starters = isZh
+        ? const [
+            ('我的称呼', '平时叫我 '),
+            ('作息习惯', '我通常在 '),
+            ('偏好与禁忌', '我比较喜欢 '),
+          ]
+        : const [
+            ('How to call me', 'Call me '),
+            ('Daily routine', 'I usually '),
+            ('Preferences', 'I prefer '),
+          ];
     return AppPage(
       title: l10n.companionMemoryTitle,
       subtitle: Text(
@@ -362,7 +374,19 @@ class _CompanionMemoryPageState extends ConsumerState<CompanionMemoryPage> with 
         style: Theme.of(context).textTheme.bodySmall?.copyWith(color: DshColors.of(context).textTertiary),
       ),
       actions: [
-        IconButton(tooltip: l10n.companionMemoryAdd, icon: const Icon(AppIcons.add), onPressed: _busy ? null : _edit),
+        if (cards.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(right: 4),
+            child: GlassSurface(
+              tier: GlassTier.chrome,
+              circle: true,
+              child: IconButton(
+                tooltip: l10n.companionMemoryAdd,
+                icon: const Icon(AppIcons.add, size: 20),
+                onPressed: _busy ? null : () => unawaited(_edit()),
+              ),
+            ),
+          ),
       ],
       slivers: [
         if (banner != null) SliverToBoxAdapter(child: banner),
@@ -383,20 +407,52 @@ class _CompanionMemoryPageState extends ConsumerState<CompanionMemoryPage> with 
             ),
           ),
         if (cards.isEmpty)
-          SliverToBoxAdapter(
-            child: EmptyView(
-              key: const ValueKey('empty'),
-              icon: AppIcons.bookmark,
-              title: l10n.companionMemoryEmpty,
-              message: l10n.companionMemoryEmptyHint,
-              onAction: _busy ? null : _edit,
-              actionLabel: l10n.companionMemoryAdd,
+          SliverFillRemaining(
+            hasScrollBody: false,
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(24, 16, 24, 36),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    EmptyView(
+                      key: const ValueKey('empty'),
+                      icon: AppIcons.bookmark,
+                      title: l10n.companionMemoryEmpty,
+                      message: l10n.companionMemoryEmptyHint,
+                    ),
+                    const SizedBox(height: 18),
+                    FilledButton.icon(
+                      onPressed: _busy ? null : () => unawaited(_edit()),
+                      style: FilledButton.styleFrom(
+                        shape: const StadiumBorder(),
+                        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 12),
+                      ),
+                      icon: const Icon(AppIcons.add, size: 18),
+                      label: Text(l10n.companionMemoryAdd),
+                    ),
+                    const SizedBox(height: 16),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      alignment: WrapAlignment.center,
+                      children: [
+                        for (final (label, seed) in starters)
+                          ActionChip(
+                            label: Text(label),
+                            onPressed: _busy ? null : () => unawaited(_edit(null, seed)),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ),
           )
         else
           SliverPadding(
             key: ValueKey('cards-$fromNotices'),
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
             sliver: SliverList.separated(
               itemCount: cards.length,
               separatorBuilder: (_, _) => const SizedBox(height: 10),
