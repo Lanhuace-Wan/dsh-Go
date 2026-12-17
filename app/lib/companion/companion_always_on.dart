@@ -10,7 +10,7 @@ import '../speech/speech_settings.dart' show companionEffectiveVoiceProvider;
 
 import '../state/android_features.dart' show operatingSystemProvider;
 import '../state/companion_agent_state.dart';
-import '../state/models_state.dart' show modelSelectionScopeProvider;
+import '../state/models_state.dart' show currentModelCatalogProvider, modelSelectionScopeProvider;
 import '../state/phone_state.dart' show phoneChannelProvider;
 import 'companion_agent.dart';
 import 'companion_agent_task_ui.dart';
@@ -49,6 +49,10 @@ final companionAlwaysOnOwnerProvider = Provider<CompanionAlwaysOnOwner>((ref) {
     if (previous?.showing == true && !value.showing && !owner._onPhone) {
       // Her phone work hides her floating self; what she says meanwhile goes on.
       owner._hush();
+    } else if (previous?.showing != true && value.showing) {
+      // Returning from the app (e.g. after chatting in another session) brings
+      // the floating window back; clear stale backoff/inactivity right away.
+      owner.screen.resumeAfterOverlayShown();
     }
   });
   if (ref.read(operatingSystemProvider) == 'android') {
@@ -79,6 +83,7 @@ class CompanionAlwaysOnOwner {
         return status.companionLineVisible || _voices.isNotEmpty || _voicePreparations.isNotEmpty;
       },
     );
+    _screen.state.addListener(_syncModelCatalogListener);
   }
   final Ref ref;
   final CompanionAgent agent;
@@ -91,6 +96,7 @@ class CompanionAlwaysOnOwner {
   late final CompanionScreenObserver _screen;
   CompanionScreenObserver get screen => _screen;
   ProviderSubscription<Object>? _screenRoute;
+  ProviderSubscription<ModelCatalog?>? _modelCatalog;
   StreamSubscription<int>? _packChanges;
   void Function()? _removeBeforePack;
   CompanionAgentResident? _resident;
@@ -184,7 +190,24 @@ class CompanionAlwaysOnOwner {
     // A model change re-routes what she sees; heard only while she can look.
     _screenRoute ??= ref.listen(modelSelectionScopeProvider, (_, _) => agent.modelRouteChanged());
     _screen.start();
+    _syncModelCatalogListener();
     _changed();
+  }
+
+  void _syncModelCatalogListener() {
+    if (_closed) return;
+    final screenState = _screen.state.value;
+    final wantCatalog = _resident != null &&
+        screenState['enabled'] == true &&
+        screenState['vision_enabled'] == true;
+    if (wantCatalog) {
+      _modelCatalog ??= ref.listen(currentModelCatalogProvider, (previous, next) {
+        if (!identical(previous, next)) agent.screenRouteChanged();
+      });
+    } else {
+      _modelCatalog?.close();
+      _modelCatalog = null;
+    }
   }
 
   Future<bool> submit(String text, {bool fromFloat = false}) async {
@@ -431,6 +454,8 @@ class CompanionAlwaysOnOwner {
     _screen.stop();
     _screenRoute?.close();
     _screenRoute = null;
+    _modelCatalog?.close();
+    _modelCatalog = null;
     _hush();
     ++_outputGeneration;
     unawaited(overlay.clearCompanion());
@@ -466,8 +491,10 @@ class CompanionAlwaysOnOwner {
     unawaited(_voiceEvents.cancel());
     unawaited(_voiceStops.cancel());
     _watchPhoneStops(false);
+    _screen.state.removeListener(_syncModelCatalogListener);
     _screen.dispose();
     _screenRoute?.close();
+    _modelCatalog?.close();
   }
 
   Future<bool> _presentLine({

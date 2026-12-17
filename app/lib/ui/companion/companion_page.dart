@@ -3706,6 +3706,7 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
             final accessibility = state['accessibility'] == true;
             final canSee = accessibility || state['projection_active'] == true;
             final mutedUntil = _screenMutedUntil(state);
+            final silentMessage = companionScreenSilentMessage(l10n, state['last_silent_reason'] as String?);
             final visionEnabled = state['vision_enabled'] == true;
             final visionSelection = ModelSelection.fromJson(state['vision_selection']);
             final frequency = state['frequency'] as String? ?? 'normal';
@@ -3748,6 +3749,21 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
                             trailing: TextButton(
                               onPressed: () => send(screen.unmute()),
                               child: Text(l10n.companionScreenUnmute),
+                            ),
+                          ),
+                        if (enabled && canSee && mutedUntil == null && silentMessage != null)
+                          SettingsTile(
+                            tinted: false,
+                            title: l10n.companionScreenSilentTitle,
+                            subtitle: silentMessage,
+                            chevron: false,
+                            trailing: TextButton(
+                              onPressed: () {
+                                ref.read(companionAgentProvider).modelRouteChanged();
+                                screen.resumeAfterOverlayShown();
+                                send(screen.refresh());
+                              },
+                              child: Text(l10n.companionScreenSilentRetry),
                             ),
                           ),
                         if (enabled && !canSee) ...[
@@ -5667,6 +5683,15 @@ DateTime? _screenMutedUntil(Map<String, Object?> state) {
 
 String _clockText(DateTime at) => '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
 
+/// Translates native `last_silent_reason` codes into user-visible copy.
+String? companionScreenSilentMessage(L10n l10n, String? reason) => switch (reason) {
+  'no_model' => l10n.companionScreenSilentNoModel,
+  'quota' => l10n.companionScreenSilentQuota,
+  'request_failed' => l10n.companionScreenSilentRequestFailed,
+  'permission_required' => l10n.companionScreenSilentPermission,
+  _ => null,
+};
+
 /// The room's 陪你看屏幕 row: whether she's watching right now, and if not, why.
 class _ScreenRow extends StatefulWidget {
   const _ScreenRow({required this.screen, required this.around, required this.onTap});
@@ -5695,6 +5720,7 @@ class _ScreenRowState extends State<_ScreenRow> {
       valueListenable: widget.screen.state,
       builder: (context, state, _) {
         final mutedUntil = _screenMutedUntil(state);
+        final silentMessage = companionScreenSilentMessage(l10n, state['last_silent_reason'] as String?);
         final String status;
         if (state['enabled'] != true) {
           status = l10n.companionScreenStatusOff;
@@ -5704,6 +5730,8 @@ class _ScreenRowState extends State<_ScreenRow> {
           status = l10n.companionScreenMuted(_clockText(mutedUntil));
         } else if (state['accessibility'] != true && state['projection_active'] != true) {
           status = l10n.companionScreenStatusBlind;
+        } else if (silentMessage != null) {
+          status = l10n.companionScreenStatusSilent(silentMessage);
         } else {
           status = l10n.companionScreenStatusWatching(switch (state['frequency']) {
             'quiet' => l10n.companionScreenQuiet,

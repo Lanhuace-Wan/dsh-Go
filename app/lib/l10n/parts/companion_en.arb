@@ -1426,5 +1426,12 @@
   "companionBindSessionDone": "Switched back to that chat.",
   "companionBindSessionUnsupported": "This host engine is too old to rebind an existing chat. Update the host first.",
   "companionBindSessionInUse": "That chat is already bound to another companion.",
-  "companionBindSessionFailed": "Couldn’t bind that chat. Try again later."
+  "companionBindSessionFailed": "Couldn’t bind that chat. Try again later.",
+  "companionScreenSilentTitle": "Screen watching paused",
+  "companionScreenSilentNoModel": "No available model or engine connection for screen watching; check engine and model settings",
+  "companionScreenSilentQuota": "Hourly line limit reached; resumes automatically next hour",
+  "companionScreenSilentRequestFailed": "Last screen watching request failed; tap Retry to reconnect",
+  "companionScreenSilentPermission": "Accessibility or screen recording permission is required to read the screen",
+  "companionScreenSilentRetry": "Retry",
+  "companionScreenStatusSilent": "Paused · {reason}"
 }

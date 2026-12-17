@@ -378,6 +378,7 @@ private class ScreenSettings(private val app: Context) {
                 .putStringSet("excluded_packages", packages).putInt("serious_per_hour", limit).commit()
             if (!saved) { enabled = false; generation++; captureGeneration++; return@synchronized false }
             if (enabled != on) captureGeneration++
+            if (on && !enabled) lastSilentReason = null
             visionEnabled = pictures; visionSelection = selected; visionHost = selectedHost
             enabled = on; frequency = mode; excluded = packages; seriousPerHour = limit; generation++
             true

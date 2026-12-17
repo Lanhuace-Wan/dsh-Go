@@ -60,8 +60,23 @@ final modelCatalogProvider = FutureProvider<ModelCatalog?>((ref) async {
     };
     if (refresh && ref.mounted) ref.invalidateSelf();
   });
-  ref.onDispose(() => unawaited(sub.cancel()));
-  final catalog = await conn.client.listModels();
+  var loadFailed = false;
+  final muxSub = conn.client.mux.states.listen((state) {
+    if (loadFailed && state == DshConnectionState.connected && ref.mounted) {
+      ref.invalidateSelf();
+    }
+  });
+  ref.onDispose(() {
+    unawaited(sub.cancel());
+    unawaited(muxSub.cancel());
+  });
+  final ModelCatalog catalog;
+  try {
+    catalog = await conn.client.listModels();
+  } catch (_) {
+    loadFailed = true;
+    rethrow;
+  }
   if (ref.mounted) {
     cache.stamp(catalog, identity, conn.client);
     cache.put(readListKey(identity, ReadListKind.models), catalog, () => CachedModels(catalog));

@@ -90,6 +90,12 @@ class CompanionScreenObserver {
         _cancel();
       },
     );
+    _syncResidentActive();
+    _schedule();
+  }
+
+  void _syncResidentActive() {
+    if (_disposed || !_active) return;
     unawaited(
       _channel
           .invokeMethod<Object?>('companionScreenState', const {'op': 'resident', 'active': true})
@@ -98,7 +104,27 @@ class CompanionScreenObserver {
             _cancel();
           }),
     );
+  }
+
+  /// Called when the floating overlay returns to visible (for example after the
+  /// user leaves the app following an interaction with another session).
+  void resumeAfterOverlayShown() {
+    if (_disposed || !_active) return;
+    _inactive = false;
+    _captureRetry?.cancel();
+    _captureRetry = null;
+    _captureRetrySeconds = 0;
+    _retryPackage = null;
+    _retryWasPhoneBusy = false;
+    if (state.value['resident_active'] != true) {
+      _syncResidentActive();
+    }
     _schedule();
+    final visionStatus = state.value['vision_status'];
+    if (state.value['vision_enabled'] == true &&
+        (visionStatus == 'unavailable' || visionStatus == 'unchecked')) {
+      unawaited(_refreshVision());
+    }
   }
 
   /// The resident owner forwards actual system low-battery/power-save state.
@@ -356,6 +382,9 @@ class CompanionScreenObserver {
     if (_disposed) return;
     _visionFailures = 0;
     _cancel();
+    if (_active && state.value['resident_active'] != true) {
+      _syncResidentActive();
+    }
     _visionStatus('unchecked');
     unawaited(_refreshVision());
   }
@@ -627,7 +656,8 @@ class CompanionScreenObserver {
     _captureRetry?.cancel();
     _captureRetry = null;
     // ocr_unavailable never reaches finish(), so the sampler keeps its old baseline.
-    if (!const {'unchanged', 'protected', 'phone_busy', 'ocr_unavailable'}.contains(status)) {
+    if (!const {'unchanged', 'protected', 'phone_busy', 'ocr_unavailable', 'presentation_unavailable'}
+        .contains(status)) {
       _captureRetrySeconds = 0;
       _retryPackage = null;
       return;
@@ -859,8 +889,13 @@ class CompanionScreenObserver {
         if (!shown && failure != null) await _noteFailure(failure!, generation);
         if (!repeatedAside) return;
       }
-      // A repeat is a deliberate skip. A failed display still leaves the sample available.
-      if (!attemptedQuip && await _valid(token, generation)) outcome = 'skipped';
+      // A repeat is a deliberate skip. A failed display still leaves the sample
+      // available, but backs off so a blocked overlay does not loop model calls every 2 s.
+      if (!attemptedQuip && await _valid(token, generation)) {
+        outcome = 'skipped';
+      } else if (attemptedQuip && outcome == null && generation == _generation && _enabled && !_disposed) {
+        _retryCaptureAfter('presentation_unavailable', sampledPackage);
+      }
     } on Object {
       // Physical receipts stay with the Agent. Its presentation callback
       // already counted any visible line before a later storage failure.

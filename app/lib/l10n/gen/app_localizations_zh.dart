@@ -10036,6 +10036,29 @@ class L10nZh extends L10n {
   String get companionBindSessionFailed => '没绑上，稍后再试一次。';
 
   @override
+  String get companionScreenSilentTitle => '看屏暂时没开口';
+
+  @override
+  String get companionScreenSilentNoModel => '当前没有可用的看屏模型或引擎未连接，请检查引擎与模型设置';
+
+  @override
+  String get companionScreenSilentQuota => '已达到本小时开口上限，下小时自动恢复';
+
+  @override
+  String get companionScreenSilentRequestFailed => '最近一次看屏请求失败，可点重试重新连接';
+
+  @override
+  String get companionScreenSilentPermission => '缺少无障碍或录屏权限，无法读取屏幕';
+
+  @override
+  String get companionScreenSilentRetry => '重试';
+
+  @override
+  String companionScreenStatusSilent(String reason) {
+    return '暂未开口 · $reason';
+  }
+
+  @override
   String get automaticDiagnosticsRecover => '恢复本地记录';
 
   @override

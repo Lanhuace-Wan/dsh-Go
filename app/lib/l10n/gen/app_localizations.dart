@@ -18534,6 +18534,48 @@ abstract class L10n {
   /// **'没绑上，稍后再试一次。'**
   String get companionBindSessionFailed;
 
+  /// No description provided for @companionScreenSilentTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'看屏暂时没开口'**
+  String get companionScreenSilentTitle;
+
+  /// No description provided for @companionScreenSilentNoModel.
+  ///
+  /// In zh, this message translates to:
+  /// **'当前没有可用的看屏模型或引擎未连接，请检查引擎与模型设置'**
+  String get companionScreenSilentNoModel;
+
+  /// No description provided for @companionScreenSilentQuota.
+  ///
+  /// In zh, this message translates to:
+  /// **'已达到本小时开口上限，下小时自动恢复'**
+  String get companionScreenSilentQuota;
+
+  /// No description provided for @companionScreenSilentRequestFailed.
+  ///
+  /// In zh, this message translates to:
+  /// **'最近一次看屏请求失败，可点重试重新连接'**
+  String get companionScreenSilentRequestFailed;
+
+  /// No description provided for @companionScreenSilentPermission.
+  ///
+  /// In zh, this message translates to:
+  /// **'缺少无障碍或录屏权限，无法读取屏幕'**
+  String get companionScreenSilentPermission;
+
+  /// No description provided for @companionScreenSilentRetry.
+  ///
+  /// In zh, this message translates to:
+  /// **'重试'**
+  String get companionScreenSilentRetry;
+
+  /// No description provided for @companionScreenStatusSilent.
+  ///
+  /// In zh, this message translates to:
+  /// **'暂未开口 · {reason}'**
+  String companionScreenStatusSilent(String reason);
+
   /// No description provided for @automaticDiagnosticsRecover.
   ///
   /// In zh, this message translates to:

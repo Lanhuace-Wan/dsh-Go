@@ -10546,6 +10546,31 @@ class L10nEn extends L10n {
   String get companionBindSessionFailed => 'Couldn’t bind that chat. Try again later.';
 
   @override
+  String get companionScreenSilentTitle => 'Screen watching paused';
+
+  @override
+  String get companionScreenSilentNoModel =>
+      'No available model or engine connection for screen watching; check engine and model settings';
+
+  @override
+  String get companionScreenSilentQuota => 'Hourly line limit reached; resumes automatically next hour';
+
+  @override
+  String get companionScreenSilentRequestFailed => 'Last screen watching request failed; tap Retry to reconnect';
+
+  @override
+  String get companionScreenSilentPermission =>
+      'Accessibility or screen recording permission is required to read the screen';
+
+  @override
+  String get companionScreenSilentRetry => 'Retry';
+
+  @override
+  String companionScreenStatusSilent(String reason) {
+    return 'Paused · $reason';
+  }
+
+  @override
   String get automaticDiagnosticsRecover => 'Recover local records';
 
   @override
