@@ -187,6 +187,7 @@ extension CompanionAgentAmbient on CompanionAgent {
     void Function(String)? onShown,
     void Function(String text, String id)? onShownOriginal,
     void Function(String reason)? onFailure,
+    void Function(String detail)? onFailureDetail,
   }) async {
     final visit = _visit;
     final ui = switch (visit?.residentUi) {
@@ -299,15 +300,16 @@ extension CompanionAgentAmbient on CompanionAgent {
       onFailure?.call('no_model');
       return false;
     }
+    const outputTokens = companionScreenAsideMaxTokens;
     final source = ModelSelection(provider: agentRoute.provider, model: agentRoute.model);
     final id = owner.store.reserveRequest(
       category: 'chat',
       provider: source.provider,
       model: source.model,
       inputTokens: estimateTokens(
-        jsonEncode(companionAgentRequestBody(system: system, messages: messages, maxTokens: 800)),
+        jsonEncode(companionAgentRequestBody(system: system, messages: messages, maxTokens: outputTokens)),
       ).ceil(),
-      outputTokens: 800,
+      outputTokens: outputTokens,
     );
     if (id == null) return false;
     final request = _asideRequest = CompanionAgentModelRequest(id, lightModel: source.model);
@@ -366,6 +368,7 @@ extension CompanionAgentAmbient on CompanionAgent {
               system: system,
               messages: messages,
               tools: const [],
+              maxTokens: outputTokens,
               isCurrent: current,
               onText: (text) => request.text += text,
               onDispatchUncertain: () {
@@ -401,10 +404,21 @@ extension CompanionAgentAmbient on CompanionAgent {
             );
           } on Object catch (error) {
             final reason = _screenFailureReason(error);
-            if (current() && reason != null) onFailure?.call(reason);
+            if (current() && reason != null) {
+              onFailureDetail?.call('aside:${_screenFailureDetail(error)}');
+              onFailure?.call(reason);
+            }
             rethrow;
           }
-          if (current() && (message == null || message.calls.isNotEmpty || companionScreenLineWords(message.text).isEmpty)) {
+          final cleanMessageText = message == null ? '' : companionStripThinkingTags(message.text);
+          if (current() && (message == null || message.calls.isNotEmpty || companionScreenLineWords(cleanMessageText).isEmpty)) {
+            onFailureDetail?.call(
+              message == null
+                  ? 'aside:null_message'
+                  : message.calls.isNotEmpty
+                  ? 'aside:tool_call'
+                  : 'aside:empty_text',
+            );
             onFailure?.call('request_failed');
           }
           if (message != null && route is CompanionHostMemoryTransport && current()) {
@@ -413,13 +427,14 @@ extension CompanionAgentAmbient on CompanionAgent {
           return message == null ? null : (message: message, requestId: id);
         },
       );
-      final said = companionScreenLineWords(request.text);
+      final cleanRequestText = companionStripThinkingTags(request.text);
+      final said = companionScreenLineWords(cleanRequestText);
       if (!current() || message == null || message.calls.isNotEmpty || said.isEmpty) return false;
       if (!await isCurrentObservation() || !current()) return false;
       if (lineRepeats?.call(said) ?? screenLineRepeats(said)) return false;
       final origin = visit.screenLineOrigin;
       return await visit.presentScreenLine(origin, (sourceId) async {
-        final reply = parseCompanionReply(request.text, emotions: visit.moves.emotionLabels);
+        final reply = parseCompanionReply(cleanRequestText, emotions: visit.moves.emotionLabels);
         shown = await ui.presentLine(
           id: 'screen-aside:$id',
           text: said,

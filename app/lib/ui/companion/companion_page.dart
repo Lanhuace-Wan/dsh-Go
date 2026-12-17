@@ -3833,7 +3833,11 @@ class _CompanionPageState extends ConsumerState<CompanionPage>
             final accessibility = state['accessibility'] == true;
             final canSee = accessibility || state['projection_active'] == true;
             final mutedUntil = _screenMutedUntil(state);
-            final silentMessage = companionScreenSilentMessage(l10n, state['last_silent_reason'] as String?);
+            final silentMessage = companionScreenSilentMessage(
+              l10n,
+              state['last_silent_reason'] as String?,
+              detail: state['last_silent_detail'] as String?,
+            );
             final visionEnabled = state['vision_enabled'] == true;
             final visionSelection = ModelSelection.fromJson(state['vision_selection']);
             final frequency = state['frequency'] as String? ?? 'normal';
@@ -5989,10 +5993,12 @@ DateTime? _screenMutedUntil(Map<String, Object?> state) {
 String _clockText(DateTime at) => '${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
 
 /// Translates native `last_silent_reason` codes into user-visible copy.
-String? companionScreenSilentMessage(L10n l10n, String? reason) => switch (reason) {
+String? companionScreenSilentMessage(L10n l10n, String? reason, {String? detail}) => switch (reason) {
   'no_model' => l10n.companionScreenSilentNoModel,
   'quota' => l10n.companionScreenSilentQuota,
-  'request_failed' => l10n.companionScreenSilentRequestFailed,
+  'request_failed' => detail != null && detail.isNotEmpty
+      ? '${l10n.companionScreenSilentRequestFailed}（$detail）'
+      : l10n.companionScreenSilentRequestFailed,
   'permission_required' => l10n.companionScreenSilentPermission,
   _ => null,
 };
@@ -6025,7 +6031,11 @@ class _ScreenRowState extends State<_ScreenRow> {
       valueListenable: widget.screen.state,
       builder: (context, state, _) {
         final mutedUntil = _screenMutedUntil(state);
-        final silentMessage = companionScreenSilentMessage(l10n, state['last_silent_reason'] as String?);
+        final silentMessage = companionScreenSilentMessage(
+          l10n,
+          state['last_silent_reason'] as String?,
+          detail: state['last_silent_detail'] as String?,
+        );
         final String status;
         if (state['enabled'] != true) {
           status = l10n.companionScreenStatusOff;

@@ -85,6 +85,7 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
     CompanionScreenImage? image,
     Future<bool> Function()? isCurrentObservation,
     void Function(String reason)? onFailure,
+    void Function(String detail)? onFailureDetail,
     void Function()? onEmptyText,
   }) async {
     final visit = _visit;
@@ -187,6 +188,7 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
       if (lately.isNotEmpty) 'your_recent_screen_lines': lately,
     });
     var imageFailed = false;
+    String? imageDetail;
     if (image != null) {
       if (vision == null || !vision.available || isCurrentObservation == null) return null;
       final result = await _classifyScreenImage(
@@ -207,9 +209,18 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
       onVisionResult?.call(result.classification != null);
       if (result.classification != null) return result.classification;
       imageFailed = true;
+      imageDetail = result.detail;
     }
-    void failed(String reason) {
-      if (current()) onFailure?.call(imageFailed ? 'request_failed' : reason);
+    void failed(String reason, [String? detail]) {
+      if (!current()) return;
+      final combined = switch ((imageDetail, detail)) {
+        (final String a, final String b) when a.isNotEmpty && b.isNotEmpty => '$a|$b',
+        (final String a, _) when a.isNotEmpty => a,
+        (_, final String b) when b.isNotEmpty => b,
+        _ => null,
+      };
+      if (combined != null) onFailureDetail?.call(combined);
+      onFailure?.call(imageFailed ? 'request_failed' : reason);
     }
     // The same model route as her screen asides: the Host in Full mode, the
     // phone's model in Light. No usable route is the only reason to skip.
@@ -217,24 +228,24 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
     try {
       transport = await _modelTransport(isCurrent: current);
     } on Object catch (error) {
-      if (_screenFailureReason(error) case final reason?) failed(reason);
+      if (_screenFailureReason(error) case final reason?) failed(reason, 'route:${_screenFailureDetail(error)}');
       return null;
     }
     if (transport is! CompanionAgentModelTransport) {
-      failed('no_model');
+      failed('no_model', 'route:no_transport');
       return null;
     }
     final route = transport;
     bool live() => current() && route.current;
     if (!live()) return null;
     if (!route.agentConfigured) {
-      failed('no_model');
+      failed('no_model', 'route:not_configured');
       return null;
     }
     final messages = <Map<String, Object?>>[
       {'role': 'user', 'content': input},
     ];
-    const outputTokens = 220;
+    const outputTokens = companionScreenClassifyMaxTokens;
     final body = companionAgentRequestBody(system: system, messages: messages, maxTokens: outputTokens);
     final source = ModelSelection(provider: route.provider, model: route.model);
     final id = owner.store.reserveRequest(
@@ -337,7 +348,7 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
       );
       if (!live()) return null;
       if (message == null || message.calls.isNotEmpty) {
-        failed('request_failed');
+        failed('request_failed', message == null ? 'text:null_message' : 'text:tool_call');
         return null;
       }
       final decoded = _screenJson(message.text, source);
@@ -347,7 +358,7 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
             !companionScreenHasText(message.text)) {
           onEmptyText?.call();
         }
-        failed('request_failed');
+        failed('request_failed', companionScreenHasText(message.text) ? 'text:invalid_json' : 'text:empty_text');
       }
       return decoded;
     } on Object catch (error) {
@@ -360,7 +371,7 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
             error.detail == 'EMPTY_RESPONSE') {
           onEmptyText?.call();
         }
-        failed(reason);
+        failed(reason, 'text:${_screenFailureDetail(error)}');
       }
       return null;
     } finally {
@@ -391,7 +402,7 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
     }
   }
 
-  Future<({CompanionScreenClassification? classification, bool attempted})> _classifyScreenImage({
+  Future<({CompanionScreenClassification? classification, bool attempted, String? detail})> _classifyScreenImage({
     required CompanionMemoryOwner owner,
     required CompanionScreenVisionRoute vision,
     required CompanionScreenImage image,
@@ -401,6 +412,7 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
     required Future<bool> Function() isCurrentObservation,
   }) async {
     var attempted = false;
+    String? detail;
     final String? text;
     try {
       text = await _visionText(
@@ -409,18 +421,21 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
         image: image,
         system: system,
         input: input,
-        maxTokens: 220,
+        maxTokens: companionScreenClassifyMaxTokens,
         current: current,
         stillShown: isCurrentObservation,
         onAttempt: () => attempted = true,
+        onDetail: (value) => detail = value,
       );
-    } on Object {
-      return (classification: null, attempted: attempted);
+    } on Object catch (error) {
+      return (classification: null, attempted: attempted, detail: detail ?? 'vision:${_screenFailureDetail(error)}');
     }
     final decoded = text == null ? null : _screenJson(text, vision.selection);
+    final valid = decoded != null && CompanionScreenReading.parse(decoded.reading) != null;
     return (
-      classification: decoded != null && CompanionScreenReading.parse(decoded.reading) != null ? decoded : null,
+      classification: valid ? decoded : null,
       attempted: attempted,
+      detail: valid ? null : (detail ?? (text == null ? 'vision:empty' : 'vision:invalid_json')),
     );
   }
 
@@ -454,13 +469,12 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
           '你在替伙伴看对方相册里的一张照片。照实描述画面：人、地点、物品、文字和氛围，有文字就摘录要点；'
           '看不清的就说看不清，不编。只输出描述。',
       input: jsonEncode({'question': question}),
-      maxTokens: 600,
+      maxTokens: companionScreenClassifyMaxTokens,
       current: () => isCurrent() && vision.isCurrent() && turn?.cancelled != true,
       turn: turn,
     );
-    return text == null || text.trim().isEmpty
-        ? const CompanionPhotoSight.failed()
-        : CompanionPhotoSight.seen(text.trim());
+    final cleaned = text == null ? '' : companionStripThinkingTags(text);
+    return cleaned.isEmpty ? const CompanionPhotoSight.failed() : CompanionPhotoSight.seen(cleaned);
   }
 
   /// One picture request on the selected vision route. Without [turn] it is
@@ -475,6 +489,7 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
     required bool Function() current,
     Future<bool> Function()? stillShown,
     void Function()? onAttempt,
+    void Function(String detail)? onDetail,
     _CompanionAgentRun? turn,
   }) async {
     final aside = turn == null;
@@ -598,12 +613,21 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
         },
       );
       terminal = result.dispatched == false ? 'not_sent' : result.terminal;
-      if (!current() || !result.complete || result.terminal != 'complete' || result.errorCode != null) return null;
+      if (!current() || !result.complete || result.terminal != 'complete' || result.errorCode != null) {
+        if (current()) {
+          final code = result.errorCode ?? result.terminal;
+          final status = result.httpStatus != null ? ':${result.httpStatus}' : '';
+          onDetail?.call('vision:$code$status');
+        }
+        return null;
+      }
       return result.text;
     } on CompanionAuxiliaryFailure catch (error) {
       terminal = error.notSent ? 'not_sent' : error.terminal;
+      if (current()) onDetail?.call('vision:${_screenFailureDetail(error)}');
       return null;
-    } on Object {
+    } on Object catch (error) {
+      if (current()) onDetail?.call('vision:${_screenFailureDetail(error)}');
       return null;
     } finally {
       abort.abort();
@@ -624,6 +648,36 @@ extension CompanionAgentScreenClassifier on CompanionAgent {
   }
 }
 
+/// Output token budget for screen classification (image & text routes) and
+/// photo description. Gives thinking/reasoning models (e.g. Qwen4, DeepSeek-R1)
+/// headroom to finish chain-of-thought before emitting the one-line JSON.
+const int companionScreenClassifyMaxTokens = 2048;
+
+/// Output token budget for stage-2 screen aside speech.
+const int companionScreenAsideMaxTokens = 2048;
+
+final _thinkingBlockPattern = RegExp(r'<think>[\s\S]*?</think>', caseSensitive: false);
+final _orphanThinkingEndPattern = RegExp(r'^[\s\S]*?</think>', caseSensitive: false);
+
+/// Strips inline `<think>...</think>` blocks emitted by reasoning models on
+/// OpenAI-compatible relays that fold thinking into `content`.
+String companionStripThinkingTags(String text) {
+  var cleaned = text.replaceAll(_thinkingBlockPattern, '');
+  if (cleaned.contains('</think>') || cleaned.contains('</THINK>')) {
+    cleaned = cleaned.replaceFirst(_orphanThinkingEndPattern, '');
+  }
+  return cleaned.trim();
+}
+
+String _screenFailureDetail(Object error) => switch (error) {
+  CompanionHostError(:final detail, :final hostFailure) =>
+    detail != null && detail.isNotEmpty ? 'host_${hostFailure.name}:$detail' : 'host_${hostFailure.name}',
+  CompanionLightError(:final failure) => 'light_${failure.name}',
+  CompanionAuxiliaryFailure(:final code, :final terminal, :final httpStatus) =>
+    'aux_${code.isNotEmpty ? code : terminal}${httpStatus != null ? ':$httpStatus' : ''}',
+  _ => error.runtimeType.toString(),
+};
+
 String? _screenFailureReason(Object error) => switch (error) {
   DshClosedException() || CompanionHostError(hostFailure: CompanionHostFailure.selectionChanged) => null,
   CompanionHostError(hostFailure: CompanionHostFailure.modelUnavailable) ||
@@ -631,18 +685,70 @@ String? _screenFailureReason(Object error) => switch (error) {
   _ => 'request_failed',
 };
 
-/// The one JSON line, also when a model wraps it in a code fence.
+/// Parses the one-line JSON classification from model output, stripping any
+/// `<think>...</think>` blocks and scanning balanced objects as a fallback.
+CompanionScreenClassification? companionParseScreenJson(String text, ModelSelection source) => _screenJson(text, source);
+
+/// The one JSON line, also when a model wraps it in a code fence or precedes it
+/// with `<think>...</think>` reasoning blocks.
 CompanionScreenClassification? _screenJson(String text, ModelSelection source) {
-  final start = text.indexOf('{'), end = text.lastIndexOf('}');
-  if (start < 0 || end < start) return null;
-  try {
-    final decoded = jsonDecode(text.substring(start, end + 1));
-    return decoded is Map && decoded.keys.every((key) => key is String)
-        ? (reading: Map<String, Object?>.from(decoded), source: source)
-        : null;
-  } on FormatException {
-    return null;
+  final cleaned = companionStripThinkingTags(text);
+  CompanionScreenClassification? tryDecode(String candidate) {
+    try {
+      final decoded = jsonDecode(candidate);
+      return decoded is Map && decoded.keys.every((key) => key is String)
+          ? (reading: Map<String, Object?>.from(decoded), source: source)
+          : null;
+    } on FormatException {
+      return null;
+    }
   }
+
+  final start = cleaned.indexOf('{'), end = cleaned.lastIndexOf('}');
+  if (start < 0 || end < start) return null;
+  final direct = tryDecode(cleaned.substring(start, end + 1));
+  if (direct != null) return direct;
+
+  // Fallback: scan balanced top-level `{...}` spans (respecting JSON strings)
+  // and take the last valid screen-reading object.
+  final candidates = <String>[];
+  var depth = 0;
+  var inString = false;
+  var escaped = false;
+  var objectStart = -1;
+  for (var i = 0; i < cleaned.length; i++) {
+    final ch = cleaned.codeUnitAt(i);
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch == 0x5C) {
+        escaped = true;
+      } else if (ch == 0x22) {
+        inString = false;
+      }
+      continue;
+    }
+    if (ch == 0x22) {
+      inString = true;
+    } else if (ch == 0x7B) {
+      if (depth == 0) objectStart = i;
+      depth++;
+    } else if (ch == 0x7D && depth > 0) {
+      depth--;
+      if (depth == 0 && objectStart >= 0) {
+        candidates.add(cleaned.substring(objectStart, i + 1));
+        objectStart = -1;
+      }
+    }
+  }
+  CompanionScreenClassification? lastValidMap;
+  for (var i = candidates.length - 1; i >= 0; i--) {
+    final parsed = tryDecode(candidates[i]);
+    if (parsed == null) continue;
+    if (CompanionScreenReading.parse(parsed.reading) != null) return parsed;
+    lastValidMap ??= parsed;
+  }
+  return lastValidMap;
 }
 
 CompanionUsage _screenImageUsage(Map<String, Object?> raw, ModelSelection selection) {

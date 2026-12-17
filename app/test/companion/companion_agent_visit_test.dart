@@ -12679,7 +12679,7 @@ void main() {
         expect(imageBody['kind'], 'screen');
         expect(imageBody['provider'], selection.provider);
         expect(imageBody['model'], selection.model);
-        expect(imageBody['maxTokens'], 220);
+        expect(imageBody['maxTokens'], companionScreenClassifyMaxTokens);
         expect(imageBody['image'], {'mediaType': 'image/jpeg', 'width': 1, 'height': 1, 'data': imageData});
         expect(imageBody.containsKey('tools'), isFalse);
         final imageReceipt = store.requests().singleWhere((row) => row['id'] == imageBody['requestId']);

@@ -627,13 +627,14 @@ class CompanionScreenObserver {
     return raw?['allowed'] == true;
   }
 
-  Future<void> _noteFailure(String reason, int generation) async {
+  Future<void> _noteFailure(String reason, int generation, {String? detail}) async {
     if (!_enabled || generation != _generation) return;
     final accept = _stateReply();
     final raw = await _channel.invokeMethod<Object?>('companionScreenState', {
       'op': 'note',
       'generation': state.value['generation'],
       'reason': reason,
+      if (detail != null && detail.isNotEmpty) 'detail': detail,
     });
     if (_enabled && generation == _generation) accept(raw);
   }
@@ -771,6 +772,7 @@ class CompanionScreenObserver {
       if (!await _permit('cheap', token) || !_enabled || generation != _generation) return;
       if (!await _valid(token, generation)) return;
       String? failure;
+      String? failureDetail;
       final classification = await agent.classifyScreen(
         context: context,
         vision: image == null ? null : vision,
@@ -779,6 +781,9 @@ class CompanionScreenObserver {
         onFailure: (reason) {
           failure = reason;
         },
+        onFailureDetail: (detail) {
+          failureDetail = detail;
+        },
         onEmptyText: () {
           if (textDigest != null && _enabled && generation == _generation) {
             _emptyText = (digest: textDigest, at: agent.screenElapsedMs);
@@ -786,12 +791,12 @@ class CompanionScreenObserver {
         },
       );
       if (classification == null) {
-        if (failure case final reason?) await _noteFailure(reason, generation);
+        if (failure case final reason?) await _noteFailure(reason, generation, detail: failureDetail);
         return;
       }
       final reading = CompanionScreenReading.parse(classification.reading);
       if (reading == null) {
-        await _noteFailure('request_failed', generation);
+        await _noteFailure('request_failed', generation, detail: 'parse:empty_reading');
         return;
       }
       if (!await _valid(token, generation)) return;
@@ -864,6 +869,7 @@ class CompanionScreenObserver {
         if (!_enabled || generation != _generation) return;
         var repeatedAside = false;
         failure = null;
+        failureDetail = null;
         final shown = await agent.observeScreen(
           context: {
             ...context,
@@ -884,9 +890,12 @@ class CompanionScreenObserver {
           onFailure: (reason) {
             failure = reason;
           },
+          onFailureDetail: (detail) {
+            failureDetail = detail;
+          },
         );
         // onShown already counts a presented line for the pace.
-        if (!shown && failure != null) await _noteFailure(failure!, generation);
+        if (!shown && failure != null) await _noteFailure(failure!, generation, detail: failureDetail);
         if (!repeatedAside) return;
       }
       // A repeat is a deliberate skip. A failed display still leaves the sample

@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import io.flutter.plugin.common.BinaryMessenger
 import io.flutter.plugin.common.EventChannel
 import io.github.ccch1mneyyy.dsh_app.R
@@ -111,9 +112,10 @@ class CompanionScreenBridge(context: Context, private val control: PhoneControl,
                 if (args?.containsKey("reason") == true) {
                     val epoch = args["generation"]
                     val reason = args["reason"]
+                    val detail = args["detail"] as? String
                     if ((epoch is Int || epoch is Long) &&
                         (reason == null || reason is String && reason in ScreenSettings.SILENT_REASONS)) {
-                        shared.silence(reason as String?, (epoch as Number).toLong())
+                        shared.silence(reason as String?, (epoch as Number).toLong(), detail)
                     }
                 }
             }
@@ -293,6 +295,7 @@ private class ScreenSettings(private val app: Context) {
     private var costs = runCatching { JSONObject(prefs.getString("costs", "{}")!!) }.getOrElse { JSONObject() }
     private var lastObservedAt: Long? = null
     private var lastSilentReason: String? = null
+    private var lastSilentDetail: String? = null
 
     private fun readTimes(key: String): MutableList<Long> = prefs.getString(key, "")!!.split(',')
         .mapNotNull { it.toLongOrNull() }.toMutableList()
@@ -438,7 +441,9 @@ private class ScreenSettings(private val app: Context) {
                 return true
             }
             lastSilentReason = "quota"
+            lastSilentDetail = null
         }
+        Log.w("DshScreen", "silent reason=quota")
         signal()
         return false
     }
@@ -466,10 +471,17 @@ private class ScreenSettings(private val app: Context) {
         signal()
     }
 
-    fun silence(reason: String?, epoch: Long) {
+    fun silence(reason: String?, epoch: Long, detail: String? = null) {
+        val cleanDetail = if (reason == null) null else sanitizeDetail(detail)
         synchronized(lock) {
-            if (generation != epoch || lastSilentReason == reason) return
+            if (generation != epoch || (lastSilentReason == reason && lastSilentDetail == cleanDetail)) return
             lastSilentReason = reason
+            lastSilentDetail = cleanDetail
+        }
+        if (reason == null) {
+            Log.i("DshScreen", "silent cleared epoch=$epoch")
+        } else {
+            Log.w("DshScreen", "silent reason=$reason detail=${cleanDetail ?: "-"} epoch=$epoch")
         }
         signal()
     }
@@ -481,6 +493,7 @@ private class ScreenSettings(private val app: Context) {
             activities = activities + scene
             prefs.edit().putString("activity_day", day).putStringSet("activities", activities).apply()
         }
+        Log.i("DshScreen", "observed scene=$scene")
         signal()
     }
 
@@ -495,6 +508,7 @@ private class ScreenSettings(private val app: Context) {
             "muted_until_ms" to mutedUntil,
             "last_observed_at_ms" to lastObservedAt,
             "last_silent_reason" to lastSilentReason,
+            "last_silent_detail" to lastSilentDetail,
             "today_activities" to activities.sorted(),
             "today_estimated_cny" to estimated,
             "today_cost_partial" to values.any { it !is Number })
@@ -523,6 +537,12 @@ private class ScreenSettings(private val app: Context) {
     }
 
     companion object {
+        private val DETAIL_ALLOW = Regex("[^A-Za-z0-9_.:|/-]")
+        private fun sanitizeDetail(raw: String?): String? {
+            if (raw.isNullOrBlank()) return null
+            val clean = raw.replace(DETAIL_ALLOW, "").take(96)
+            return clean.ifEmpty { null }
+        }
         private fun validChoice(value: String, limit: Int = 256): Boolean = value.isNotBlank() &&
             value.length <= limit && value.none { it < ' ' || it == '\u007f' }
         private fun readVisionSelection(value: Any?): Map<String, String>? {
